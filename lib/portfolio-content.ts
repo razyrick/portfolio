@@ -207,20 +207,28 @@ export const experience: ExperienceContent = {
 };
 
 export const capabilities: CapabilitiesContent = {
-  heading: "Capabilities",
-  blurb: "The tools I reach for, grouped by the part of the system they serve.",
+  heading: "Tools and skills",
+  blurb: "I’m curious about how things work. I pick up new tools quickly and adapt when a project changes direction.",
   groups: [
     {
-      title: "Frontend",
-      technologies: ["TypeScript", "JavaScript", "React", "Next.js"],
+      title: "Languages",
+      technologies: ["TypeScript", "JavaScript", "Python", "PHP", "SQL"],
     },
     {
-      title: "Backend and data",
-      technologies: ["Node.js", "Python", "PostgreSQL (Prisma)"],
+      title: "Full-stack web development",
+      technologies: ["Next.js", "React", "Node.js", "Laravel", "Inertia.js", "Tailwind CSS"],
+    },
+    {
+      title: "Data storage and access",
+      technologies: ["PostgreSQL", "Redis", "Cloudflare R2", "Prisma", "Drizzle ORM"],
     },
     {
       title: "AI and automation",
-      technologies: ["ElizaOS", "CrewAI", "TensorFlow", "n8n", "Dify"],
+      technologies: ["PyTorch", "TensorFlow", "OpenCV", "CrewAI", "ElizaOS", "Dify", "n8n"],
+    },
+    {
+      title: "DevOps and testing",
+      technologies: ["Docker", "FrankenPHP", "Coolify", "GitHub Actions", "Vitest", "Playwright", "pytest"],
     },
   ],
 };
@@ -282,7 +290,7 @@ export const contact: ContactContent = {
     {
       id: "phone",
       label: "Phone",
-      value: "0906 555 3358",
+      value: "+63 906 555 3358",
       href: "tel:+639065553358",
       external: false,
     },
@@ -311,33 +319,33 @@ export const contact: ContactContent = {
 };
 
 export const selectedWork: SelectedWorkContent = {
-  heading: "Selected Work",
+  heading: "Selected work",
   blurb:
-    "Representative work across machine learning systems, data-rich applications, and operational product tooling.",
+    "My work spans web applications, machine learning, data systems and the infrastructure that keeps them running.",
   summaries: [
     {
       label: "Representative work",
-      title: "AI Product Engineering",
+      title: "Full-stack applications",
       summary:
-        "Building AI-assisted product features that survive real usage: agents, retrieval, and workflow automation integrated into production web applications.",
+        "I build web apps for customers and the teams who support them. My work ranges from sign-in and payments to internal tools and reporting.",
     },
     {
       label: "Representative work",
-      title: "Document Workflow Systems",
+      title: "AI and machine learning",
       summary:
-        "Software for document-centric processes: ingestion, extraction, human review, and status tracking, built to stay auditable when the input is messy.",
+        "I build AI features that help people find answers in their records and pull key details from documents for review.",
     },
     {
       label: "Representative work",
-      title: "Business Operations Software",
+      title: "Data and automation",
       summary:
-        "Internal tools that replace spreadsheet processes: role-aware records, reporting views, and business rules that live in one place.",
+        "I connect services and automate the work of collecting, checking and publishing data from different sources.",
     },
     {
-      label: "Work note",
-      title: "Public Data Systems",
+      label: "Representative work",
+      title: "Deployment and reliability",
       summary:
-        "Systems where data is the product: modeling, cleaning, and serving datasets so downstream users — developers, analysts, or the public — can actually use them.",
+        "I automate tests and deployments, monitor live services and plan how to roll back a release if something goes wrong.",
     },
   ],
 };

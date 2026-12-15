@@ -1,0 +1,538 @@
+{
+  "design": "Island Atlas v2.1",
+  "date": "2026-12-15",
+  "scope": "Local Next.js production build. No commit, push or deployment.",
+  "citadelRevision": {
+    "date": "2026-12-15",
+    "head": "c8cc74c66991437ac534457a701a447e412dfd73",
+    "workingSnapshotSha256": "ef9074595bcbfd69e66a60e639ebdfb1e11ba4a4b8463653f36625eefe2ca5ed",
+    "patchSha256": "1fce9d2b84b97bfedc84ec112547f41273f3a245307bbe7dfaecef68e4b1ac9b",
+    "decisionSha256": "6c2995d532185e8061bc41b2984d11cbd402016e943104e1d734d4ff7053552c",
+    "scope": "Citadel replaces Wayfinder across the masthead, browser and Apple icon files, including the previous public image URL. No application code or layout change.",
+    "sourceSha256": "f736efd3fab4f7124efd8b83663a6a8ddc68c47360916edbf0cbb0f485b63e9c",
+    "codeReview": {
+      "verdict": "PASS",
+      "blockers": 0,
+      "advisories": 0
+    },
+    "visualReview": {
+      "verdict": "PASS",
+      "owner": "Controller",
+      "browser": "Codex in-app browser on macOS. Compared 1440 × 900 and 390 × 844 Home mastheads with the approved Citadel references. Checked the open menu, Work, keyboard return to Home, refreshed Home and About tabs, and icon files on light and dark backgrounds.",
+      "limitations": "Verified the files and page icon links. Native browser chrome and physical Apple home screens were outside the capture.",
+      "evidenceDirectory": ".codex-work/visual-companion/airship-atlas/logo-lab/evidence/",
+      "captures": {
+        "ef9074595b-asset-check.jpg": "9a034157a1f9381b5694e65078b130cc84cc7dabc0186e113e14c3b66e095b3a",
+        "ef9074595b-citadel.jpg": "ad5225e9b2d21af8321577c5d12cf990e997bcb5aef2f216aa0f4de8951aa8dd",
+        "ef9074595b-existing-tab-about.jpg": "c7c502c57b62bcf08bb88c84924720b40aa9d45e792404e4b9fb839ffc06fbb2",
+        "ef9074595b-existing-tab-home.jpg": "048585a37321c718190d82b9c8bd49c456d77075da35e42c9b2dfcfae3edc7de",
+        "ef9074595b-home-1440x900.jpg": "fc5c235ee17eaf73223704f4b0e945466528ef06b65a7d2785972edba61aee70",
+        "ef9074595b-home-390x844.jpg": "779523f2cea695acc84ad7ec571e6d78ba3954ef73f1abe6e427fbdd08f4b1e2",
+        "ef9074595b-menu-390x844.jpg": "f7497824f42a90e69d9a5e6c8bf62f323cb0997d86f4549ab322ac9cf2c6eef8",
+        "ef9074595b-work-phone-header.jpg": "d425fd47d07c447632fc09f821a6ae518dc0bafbe4b7a8cf8a0658d36fb6815a"
+      },
+      "assets": "ef9074595b-icons.json",
+      "headerMeasurements": "ef9074595b-browser.json",
+      "tabs": "ef9074595b-refreshed.json"
+    },
+    "checks": {
+      "pnpm build": "9/9 static pages",
+      "pnpm exec tsc --noEmit --incremental false": "Pass",
+      "pnpm lint": "Pass",
+      "node --test tests/home-destinations.test.mjs": "2/2 passed",
+      "git diff --check and git diff --cached --check": "Pass",
+      "http": "Homepage, thesis, PDF, sitemap and robots returned 200. Missing work page returned 404. All three HTML routes advertise new ICO, PNG and Apple icon URLs. Direct, previous and current icon URLs served Citadel. All five icon sizes matched the approved resampled image.",
+      "icoBytes": 7187,
+      "headerBytes": 56285,
+      "appleBytes": 30496
+    }
+  },
+  "wayfinderRevision": {
+    "date": "2026-12-15",
+    "head": "c8cc74c66991437ac534457a701a447e412dfd73",
+    "workingSnapshotSha256": "cdf7531c3f7fdfb40308bbf58d640d93c594639cd329f00f88af247b160c6410",
+    "patchSha256": "abcf6763be14db41aa6d4cb1f7e928f938313b91634a26b511fdd3b9bf2de4bc",
+    "decisionSha256": "f290a2e37c5334a2941b2b12dd3044f228b6e5ff42eea53579f2e27f861dc4bd",
+    "scope": "Wayfinder replaces the JC shield on the masthead, tab icons and Apple touch icon. The former public shield URL returns the same new artwork.",
+    "sourceSha256": "2fe320ebb858f85ece37b8ac259ccf0b03205e46215983aef761c9c8abdac828",
+    "codeReview": {
+      "verdict": "PASS",
+      "blockers": 0,
+      "advisories": 0
+    },
+    "visualReview": {
+      "verdict": "PASS",
+      "owner": "Controller",
+      "browser": "Codex in-app browser on macOS at CSS viewport sizes",
+      "reference": "Wayfinder v1 in the logo addendum. Reviewed the actual header against both approved Home references.",
+      "scenarios": [
+        "Home at 1440 × 900 and 390 × 844",
+        "Open phone menu, Work and return to Home using the identity link",
+        "Skills header at 320 × 720",
+        "Home and About reloaded in existing local tabs",
+        "ICO frames and icon files on light and dark backgrounds"
+      ],
+      "limitations": "The preview verifies rendered documents and their linked icon assets. The native tab strip and a physical Apple home screen are outside the capture.",
+      "evidenceDirectory": ".codex-work/visual-companion/airship-atlas/logo-lab/evidence/",
+      "captures": {
+        "cdf7531c3f-asset-check.jpg": "6103d037b120d8024878a7ebc634f29f904732b72b4edd03ad9f5a9152c74c28",
+        "cdf7531c3f-existing-tab-about.jpg": "e3115293aa1d449946a83cb6c0c04343cc9b5c85fcfd22665ed8d8403df6045d",
+        "cdf7531c3f-existing-tab-home.jpg": "d08b03e46107e8ece598d7676da5bd5325a198a6969ef0a6764bf14388df8c1e",
+        "cdf7531c3f-home-1440x900.jpg": "99a839c62025b667684ab37980d390f6b2109426adbf0a96bed825b92931454f",
+        "cdf7531c3f-home-390x844.jpg": "553e9a7ee66cc13ffb0ad7c2bdecf7470bd9dae420200fe7fcb7b95ecdb3969c",
+        "cdf7531c3f-menu-390x844.jpg": "86e4f242c138df34905744a4ac17c419efde2be0277c113f3719a16c9929259f",
+        "cdf7531c3f-skills-narrow-header.jpg": "202161329d99e6a8d715a4666f91160e8f359cb9a5c5b24f5ca24036c5b9b91c",
+        "cdf7531c3f-wayfinder.jpg": "02c0842ae1e7f98ea069cbca48699df91bae1b4b46f71a06884da47ca152758c",
+        "cdf7531c3f-work-phone-header.jpg": "67d746b7373232c703db78601cc96f05c8221d780682ebdd8d91ad0583b8aca7"
+      },
+      "assets": "cdf7531c3f-icons.json",
+      "headerMeasurements": "cdf7531c3f-browser.json",
+      "tabs": "cdf7531c3f-refreshed.json"
+    },
+    "checks": {
+      "pnpm build": "9/9 static pages",
+      "pnpm exec tsc --noEmit --incremental false": "Pass",
+      "pnpm lint": "Pass after moving temporary CommonJS export helper outside the app",
+      "node --test tests/home-destinations.test.mjs": "2/2 passed",
+      "git diff --check and git diff --cached --check": "Pass",
+      "http": "Home, thesis, PDF, sitemap and robots returned 200. Unknown work returned 404. Home, thesis and 404 advertise new versioned ICO, PNG and Apple URLs. Direct, old and new URLs return current bytes.",
+      "icons": "All five sizes matched the approved PNG resampled at 16, 32, 48, 180 and 256 pixels. Header uses the fingerprinted PNG.",
+      "icoBytes": 6116,
+      "headerBytes": 42692,
+      "appleBytes": 23266
+    }
+  },
+  "skillsAndResumeRevision": {
+    "date": "2026-12-15",
+    "head": "c8cc74c66991437ac534457a701a447e412dfd73",
+    "workingSnapshotSha256": "ef2e3581964f6bf7ab84c57fe20cc1f96e7c00a4ca041d8cf203f4b49bb3502a",
+    "patchSha256": "b5bc99c928159064468d9190c0070074bdbf7bb759ff107ed193fe9a30863da3",
+    "scope": "Added PHP, Laravel, Inertia.js, Cloudflare R2, FrankenPHP and Coolify to the skill lists. Restored the original one-page résumé style while retaining the revised public information.",
+    "changedSinceContentRevision": [
+      "lib/portfolio-content.ts",
+      "public/john-charlie-catedrilla-resume.pdf"
+    ],
+    "codeReview": {
+      "verdict": "PASS",
+      "blockers": 0,
+      "advisories": 0
+    },
+    "visualReview": {
+      "verdict": "PASS",
+      "owner": "Controller",
+      "browser": "Codex in-app browser on macOS using CSS viewports, without physical phone hardware",
+      "url": "http://127.0.0.1:3174/#loadout",
+      "reference": "Approved Atlas layout and the previous content revision, with longer lists. No app layout or styling changes.",
+      "observed": "The five groups fit all eleven laptop and desktop viewports. Smaller displays wrap and scroll vertically. No horizontal overflow, clipped or overlapping destinations. Navigation to Skills and the two no-script cases passed.",
+      "viewports": [
+        "390x844",
+        "320x568",
+        "375x812",
+        "430x932",
+        "768x1024",
+        "1024x768",
+        "1280x720",
+        "1280x800",
+        "1280x810",
+        "1366x768",
+        "1440x810",
+        "1440x850",
+        "1440x900",
+        "1536x864",
+        "1600x900",
+        "1920x1080"
+      ],
+      "localStorageRoot": ".codex-work/visual-companion/airship-atlas/implementation/",
+      "screens": [
+        {
+          "capture": "1e7c359631-skills-390x844.jpg",
+          "sha256": "179a7009299f8fa68021c3ce01a7e947dc6cb0edd128836396fbee0895819feb"
+        },
+        {
+          "capture": "1e7c359631-skills-1280x720.jpg",
+          "sha256": "da74d994a5ba298401fcbd3a60e74cbe984c5ca5ece5cf2f1b25869fe5b531c2"
+        },
+        {
+          "capture": "1e7c359631-skills-1440x900.jpg",
+          "sha256": "ab6930c8f4120c2e515bd6c325a708ab6e07456e56b3c0032017918f5ad061ed"
+        }
+      ]
+    },
+    "checks": {
+      "appSnapshotSha256": "1e7c359631a812bad167634dca14b59b4bfa20387296eaddc7d69ba7ac8226ec",
+      "appVerification": "Build, navigation tests, TypeScript, lint and browser evidence cover the same application files. Only the PDF stream compression and timestamps subsequently changed. Rechecked all local HTTP routes, PDF bytes, rendered text, link targets, source state and Git whitespace checks.",
+      "htmlSha256": "a8de5b51c9234371556a0adaf153c3faaf2464a7e2156201a6633dc50c6d1c6a",
+      "passed": [
+        "node --test tests/home-destinations.test.mjs",
+        "pnpm exec tsc --noEmit --incremental false",
+        "pnpm lint",
+        "pnpm build",
+        "git diff --check",
+        "git diff --cached --check"
+      ]
+    },
+    "resume": {
+      "path": "public/john-charlie-catedrilla-resume.pdf",
+      "bytes": 5629,
+      "sha256": "ecb321e6d2155137e47148a074f4817c5872ec4de122e21d23d1e9a10eb51a10",
+      "reference": "Original public PDF at the recorded HEAD",
+      "observed": "A4 with original Helvetica faces and sizes. Matched 15 text positions, the divider and 12 bullet positions. PDF and private editable Word render have identical normalized content, one page and six distinct link targets."
+    }
+  },
+  "contentRevision": {
+    "date": "2026-12-15",
+    "scope": "Local content revision. The earlier build, comparison and performance observations remain tied to their earlier source snapshots.",
+    "head": "c8cc74c66991437ac534457a701a447e412dfd73",
+    "workingSnapshotSha256": "c84634571bbc5b6bc352e5d6803ca0fe4887af8c541e053824b3d1967f11dae5",
+    "patchSha256": "b3c5b72443e335aea3f6c5c72113fa3d1595eaca6c166537b63ffad59b458b51",
+    "changedSinceFirstReview": [
+      "app/atlas/chapters.tsx",
+      "app/home-structured-data.tsx",
+      "app/home.css",
+      "lib/portfolio-content.ts",
+      "public/john-charlie-catedrilla-resume.pdf"
+    ],
+    "requestedChanges": "Use the international Philippine phone format. Group Next.js with full-stack web work. Describe curiosity, learning and adaptability. Broaden professional examples and refresh the public résumé, including the portfolio and LinkedIn.",
+    "codeReview": {
+      "verdict": "PASS",
+      "blockers": 0,
+      "advisories": 0
+    },
+    "visualReview": {
+      "verdict": "PASS",
+      "owner": "Controller",
+      "browser": "Codex in-app browser on macOS using CSS viewports, without physical phone hardware",
+      "localStorageRoot": ".codex-work/visual-companion/airship-atlas/implementation/",
+      "observed": "Compared all five approved images with the updated build. Home and Work retained their layout and styling. The new professional descriptions, skill groups, adaptive Skills spacing and international phone display are intentional. Water and flags vary by animation frame.",
+      "pairs": [
+        {
+          "reference": "atlas-v2-1-home-1440x900.jpg",
+          "capture": "c84634571b-home-1440x900.jpg",
+          "sha256": "3bf59475266ca347427d71910de312768c24e0a5d362a576fc8a6d385dba8216"
+        },
+        {
+          "reference": "atlas-v2-1-selected-work-1440x900.jpg",
+          "capture": "c84634571b-selected-work-1440x900.jpg",
+          "sha256": "f0a4980a4f81cd3cf07de38012ffc3dea86f6e0dba98a9efabd88b35bdea1278"
+        },
+        {
+          "reference": "atlas-v2-1-home-390x844.jpg",
+          "capture": "c84634571b-home-390x844.jpg",
+          "sha256": "aa09cac6341548b7410c988562ed1f55ab21aee2a94a41afbd49c461fa6cf3cb"
+        },
+        {
+          "reference": "atlas-v2-1-selected-work-390x844.jpg",
+          "capture": "c84634571b-selected-work-390x844.jpg",
+          "sha256": "ad8f53e9799f0b4172a6a27eaf94303e6e8b401b877b912640781a18064038b1"
+        },
+        {
+          "reference": "atlas-v2-1-menu-390x844.jpg",
+          "capture": "c84634571b-menu-pointer-390x844.jpg",
+          "sha256": "6adb273f6b7c7d62fd6d32d92e11efd70cebff8865cfc73754b461323e9b43ae"
+        }
+      ],
+      "additionalCaptures": [
+        {
+          "capture": "c84634571b-skills-1280x720.jpg",
+          "sha256": "6598e18d8c08fa1d783bcd8e9896a2b7d310c8909c7aa5d842e2a0e88858b0ac"
+        },
+        {
+          "capture": "c84634571b-skills-1440x900.jpg",
+          "sha256": "1f31bc242a7ad5dcbd86cd7d766e6a2a7826c43e6b2ad8731881554630e9d945"
+        },
+        {
+          "capture": "c84634571b-skills-rest-390x844.jpg",
+          "sha256": "07e48c6bdb7baf47ef29be30227707a7f3d33719d1d4bff31d61f804a142004a"
+        },
+        {
+          "capture": "c84634571b-expanded-1440x900.jpg",
+          "sha256": "1400ea7357f91c1949d37dfae0a9d0b6bb54ccb0453d6751884ade762578ee74"
+        },
+        {
+          "capture": "c84634571b-expanded-390x844.jpg",
+          "sha256": "d0e97e815904ca6b7588791c7ebcd84d50453794906a6589433a9060fdcce04a"
+        },
+        {
+          "capture": "c84634571b-contact-1440x900.jpg",
+          "sha256": "7aa1339338a64806c5265197984bf3631b0a1ec60c6f23c984600d1ee4d31a55"
+        },
+        {
+          "capture": "c84634571b-contact-390x844.jpg",
+          "sha256": "7eb5c6c13639e228dc615b396cc47aaeb1721ecf71df1095d56121b266658219"
+        }
+      ]
+    },
+    "checks": {
+      "passed": [
+        "node --test tests/home-destinations.test.mjs",
+        "pnpm exec tsc --noEmit --incremental false",
+        "pnpm lint",
+        "pnpm build",
+        "git diff --check",
+        "git diff --cached --check"
+      ],
+      "outcome": "2 tests passed, covering 42 trips and 1,764 mid-walk redirects. TypeScript and ESLint passed. Build generated 9 of 9 pages. No whitespace errors.",
+      "html": "Seven chapters, 48 link targets and two PDF links. Work topics and phone match search metadata. All six route status checks matched the original expectations.",
+      "htmlSha256": "e7bf26e07632ecd49f87911d22d105ba95079dd5b0228b847c6499c7996e85f8",
+      "chapterChecks": 70,
+      "viewports": [
+        "320x568",
+        "390x844",
+        "430x932",
+        "768x1024",
+        "1024x768",
+        "1280x720",
+        "1366x768",
+        "1440x900",
+        "1536x864",
+        "1920x1080"
+      ],
+      "maxDriftCssPx": 0.013,
+      "skillsWithoutVerticalScroll": [
+        "1024x768",
+        "1280x720",
+        "1280x800",
+        "1280x810",
+        "1366x768",
+        "1440x810",
+        "1440x850",
+        "1440x900",
+        "1536x864",
+        "1600x900",
+        "1920x1080"
+      ],
+      "allChaptersWithoutScripting": [
+        "390x844",
+        "1366x768"
+      ],
+      "interactions": "Opened each professional description. Tested the mobile menu with a pointer and keyboard and followed its Skills link."
+    },
+    "resume": {
+      "path": "public/john-charlie-catedrilla-resume.pdf",
+      "bytes": 36276,
+      "sha256": "a1738d93bc9885b0740a52ea3fcf899aac509181f60cbc550f9a1db1db7916cf",
+      "observed": "The downloaded PDF matched the updated local file. Inspected PDF and editable Word renderings. Both are one A4 page, share the same text and have six unique link targets. Only the PDF is served."
+    }
+  },
+  "source": {
+    "branch": "main",
+    "head": "c8cc74c66991437ac534457a701a447e412dfd73",
+    "workingSnapshotSha256": "d3cea5d771dc803a074b1ed8fd53173d553b67eb533f0d713908bc65401b14d2",
+    "patchCommand": "git diff --binary HEAD",
+    "patchSha256": "f2b080060e2917c03ac4343271b9cb86ca40df0f3996b97a4257b55c891e3222",
+    "snapshotMethod": "SHA-256 of JSON.stringify({head,patchSha,untrackedHashes}) with git ls-files --others --exclude-standard -z in order. This verification record is excluded.",
+    "approvedDesign": "docs/adr/2026-12-15-0750-portfolio-desktop/decision.md",
+    "decisionSha256": "7f0172b35d854b1837bbfb04ea5e7bda64f7d6f37a789eee2aa418a3aac0409f",
+    "approvedHtml": "docs/adr/2026-12-15-0750-portfolio-desktop/artifacts/island-atlas-v2-1.html",
+    "htmlSha256": "f2779fdfddd63a6d451f61e3b163d045b06ff5c6874d9eaaeffe4336b99612af",
+    "modified": [
+      "app/home-destinations.ts",
+      "app/home-world-map.tsx",
+      "app/layout.tsx",
+      "app/page.tsx",
+      "package.json",
+      "pnpm-lock.yaml"
+    ],
+    "deleted": [
+      "app/home.module.css"
+    ],
+    "added": [
+      "app/atlas/chapters.tsx",
+      "app/atlas/flags.ts",
+      "app/atlas/icons.tsx",
+      "app/atlas/journey.ts",
+      "app/atlas/scene.ts",
+      "app/atlas/water.ts",
+      "app/home.css",
+      "tests/home-destinations.test.mjs"
+    ]
+  },
+  "codeReview": {
+    "verdict": "PASS",
+    "blockers": 0,
+    "advisories": 0,
+    "scope": "Combined standards and approved design review. Checked keyboard focus in a short viewport and isolated font loading on the final changes."
+  },
+  "visualReview": {
+    "verdict": "PASS",
+    "owner": "Controller",
+    "browser": "Codex in-app browser on macOS using CSS viewports, without physical phone hardware",
+    "url": "http://127.0.0.1:3174/",
+    "capturedUsing": "Loopback frames at the dimensions below, served from the local Next.js build. Paths start at the repository root. Capture filenames start at localStorageRoot.",
+    "localStorageRoot": ".codex-work/visual-companion/airship-atlas/implementation/",
+    "expected": "Match the approved homepage, selected work and open menu, including the masthead, map and character, readable headings, navigation, actions and footer.",
+    "observed": "Direct comparison of all five pairs showed the same layout, type, colors, artwork and controls. Only the moving parts of the scene vary by frame. The Home and Work measurements showed no missing elements, style changes or geometry differences above 0.3 CSS px.",
+    "pairs": [
+      {
+        "state": "home",
+        "viewport": [
+          1440,
+          900
+        ],
+        "route": "/",
+        "approved": "docs/adr/2026-12-15-0750-portfolio-desktop/artifacts/atlas-v2-1-home-1440x900.jpg",
+        "approvedSha256": "c91e6f3ecc3c6e879c400a78786cde6667a52a240072be65616eece6c7da1272",
+        "capture": "d3cea5d771-home-1440x900.jpg",
+        "captureSha256": "7d4e0a49533268e5cdb0f7697512b681c091fb91707eed4c7e5ecab633cdb5b1",
+        "comparedElements": 35,
+        "verdict": "PASS"
+      },
+      {
+        "state": "selected-work",
+        "viewport": [
+          1440,
+          900
+        ],
+        "route": "/#selected-work",
+        "approved": "docs/adr/2026-12-15-0750-portfolio-desktop/artifacts/atlas-v2-1-selected-work-1440x900.jpg",
+        "approvedSha256": "8bcb7cc89aec68e096604474c4c874769c202718c0cff99218c812148baae578",
+        "capture": "d3cea5d771-selected-work-1440x900.jpg",
+        "captureSha256": "4875fbd97ffde0b443eedb13a8a9f9bc151094557fd3cf07ad3503f2538df9f5",
+        "comparedElements": 32,
+        "verdict": "PASS"
+      },
+      {
+        "state": "home",
+        "viewport": [
+          390,
+          844
+        ],
+        "route": "/",
+        "approved": "docs/adr/2026-12-15-0750-portfolio-desktop/artifacts/atlas-v2-1-home-390x844.jpg",
+        "approvedSha256": "0caa29580a56cc8b95954dd50cbc02c721cf6dbd250f6a8cc0e10c5f5ef220ac",
+        "capture": "d3cea5d771-home-390x844.jpg",
+        "captureSha256": "ea44877af3ec11d024c71d89376b9c7768df972cf6077c0624d275dd9ba86506",
+        "comparedElements": 35,
+        "verdict": "PASS"
+      },
+      {
+        "state": "selected-work",
+        "viewport": [
+          390,
+          844
+        ],
+        "route": "/#selected-work",
+        "approved": "docs/adr/2026-12-15-0750-portfolio-desktop/artifacts/atlas-v2-1-selected-work-390x844.jpg",
+        "approvedSha256": "c5ecafa0d86131947018786aa3ac0738af3f9955c7875889abda489e009ac244",
+        "capture": "d3cea5d771-selected-work-390x844.jpg",
+        "captureSha256": "3b9213f96a54e4af9b2058173835e24916c57829a94a0e439d442eb4c7c73458",
+        "comparedElements": 32,
+        "verdict": "PASS"
+      },
+      {
+        "state": "menu",
+        "viewport": [
+          390,
+          844
+        ],
+        "route": "/",
+        "approved": "docs/adr/2026-12-15-0750-portfolio-desktop/artifacts/atlas-v2-1-menu-390x844.jpg",
+        "approvedSha256": "502da3273845a369586e2775c80500d7866a304efb7acc930c8303e92e7096af",
+        "capture": "d3cea5d771-menu-390x844.jpg",
+        "captureSha256": "c5bc1f21e5dd557a4c92750e6fc31250d6deb26c277e5d287ef6b980a975effc",
+        "verdict": "PASS"
+      }
+    ]
+  },
+  "checks": {
+    "environment": "Node 24.22.1, pnpm 10.28.0, Next.js 16.3.4",
+    "passed": [
+      "node --test tests/home-destinations.test.mjs",
+      "pnpm exec tsc --noEmit --incremental false",
+      "pnpm lint",
+      "pnpm build",
+      "git diff --check",
+      "git diff --cached --check"
+    ],
+    "outcome": "2 tests passed, covering 42 trips and 1,764 mid-walk redirects. TypeScript and ESLint passed. Build generated 9 of 9 pages. No whitespace errors.",
+    "http": {
+      "/": 200,
+      "/work/coconut-detection-maturity-estimation": 200,
+      "/john-charlie-catedrilla-resume.pdf": 200,
+      "/sitemap.xml": 200,
+      "/robots.txt": 200,
+      "/work/unknown-portfolio-project": 404
+    },
+    "staticContent": "The HTML contains seven chapters, one name heading, 48 approved link targets, canonical metadata, structured data and the original dotted route. The downloaded PDF matched the original file.",
+    "homeViewports": [
+      "1440x900",
+      "1366x768",
+      "1920x1080",
+      "768x1024",
+      "1024x768",
+      "880x850",
+      "881x850",
+      "390x844",
+      "320x720",
+      "430x932",
+      "375x812",
+      "414x896",
+      "320x568"
+    ],
+    "destinations": {
+      "count": 42,
+      "viewports": [
+        "320x568",
+        "390x844",
+        "768x1024",
+        "1024x768",
+        "1280x720",
+        "1440x900"
+      ],
+      "maxDriftCssPx": 0.013,
+      "result": "All seven destinations landed at their marker and showed their own chapter. No overlapping or clipped map links, horizontal overflow or map targets below 44 CSS px."
+    },
+    "interactions": "Passed Work, rapid redirects, Back and Forward, castle and river taps, Work disclosure, thesis and return link, Contact, phone menu and 844 × 390 landscape keyboard focus. The direct homepage and thesis tabs logged no warnings or errors.",
+    "fallback": "Seven readable chapters with scripting disabled at 390 × 844 and 1366 × 768. Validated missing scripts on a direct Work link, simulated reduced motion, unavailable canvas and the timer fallback.",
+    "motion": "Sampled river, sea, waterfall, pool and both flag sets moved, stopped on Pause and resumed on Play. Shore, castle and bridge stayed still.",
+    "samples": [
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "updates": 105,
+        "hz": 24.2,
+        "maxSetupStepMs": 7.1,
+        "layoutShifts": 0,
+        "observedLongTasks": 0
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "updates": 105,
+        "hz": 24.2,
+        "maxSetupStepMs": 8,
+        "layoutShifts": 0,
+        "observedLongTasks": 0
+      },
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "updates": 105,
+        "hz": 24.1,
+        "maxSetupStepMs": 6.4,
+        "layoutShifts": 0,
+        "observedLongTasks": 0
+      }
+    ]
+  },
+  "delivery": {
+    "method": "Unique locally built page resources observed via the Codex in-app browser at 390 × 844. Each HTML, JS and CSS resource compressed separately at level 6. Artwork and WOFF2 counted at file size. Includes deferred effects. Excludes headers, favicon, host-only Vercel Insights and separately opened documents. No simulated phone hardware or external hosting.",
+    "firstVisitBrotliBytes": 661498,
+    "firstVisitMeasuredGzipBytes": 678793,
+    "byTypeBrotliBytes": {
+      "document": 14529,
+      "css": 11345,
+      "js": 155717,
+      "art": 346075,
+      "woff2": 133832
+    },
+    "firstNextBuildBrotliBytes": 711345,
+    "otherObservations": "A fresh local origin loaded the same four fonts on desktop, phone and repeat visits. The earlier test origin listed an additional cached 29,288-byte Geist file, for a possible resource total of 690786 bytes. The thesis retained its own Geist typography."
+  }
+}

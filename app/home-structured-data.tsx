@@ -1,4 +1,4 @@
-import { contact, identity } from "@/lib/portfolio-content";
+import { contact, identity, selectedWork } from "@/lib/portfolio-content";
 
 import { absoluteUrl } from "@/lib/seo";
 
@@ -13,12 +13,8 @@ const PERSON_ID = `${SITE_URL}#person`;
 
 /** Corpus-grounded capability areas, kept to verifiable topics. */
 const KNOWS_ABOUT = [
-  "AI product engineering",
-  "Full-stack web development",
-  "Machine learning",
+  ...selectedWork.summaries.map(({ title }) => title),
   "Computer vision",
-  "Document workflow systems",
-  "Workflow automation",
 ];
 
 function buildContactProperties() {

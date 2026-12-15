@@ -1,0 +1,2214 @@
+@font-face {
+  font-family: AtlasSerif;
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: AtlasSerif;
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  src: url("@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: AtlasText;
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: AtlasLabel;
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+
+/* Use the Atlas font on the document shell too, so it won't fetch Geist here. */
+:root:has(#charlie-atlas) {
+  --font-body: AtlasText, "Avenir Next", Arial, sans-serif;
+}
+
+/* Homepage shell and type roles */
+#charlie-atlas {
+  --paint: url("/images/portfolio-world-map.webp");
+  --sprite: url("/images/player-avatar.png");
+  --brand-mark: url("./icon.png");
+  --frame-height: 100svh;
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  container: island / inline-size;
+}
+
+#charlie-atlas .jcp {
+  --ink: #061425;
+  --paper: #fff7e6;
+  --gold: #f3cc7f;
+  --ash: #bdccd9;
+  --text: var(--paper);
+  --decor: var(--gold);
+  --accent-text: #142334;
+  --line: #c9ad734a;
+  --body: AtlasText, "Avenir Next", Arial, sans-serif;
+  --serif: AtlasSerif, Georgia, serif;
+  --mono: AtlasLabel, monospace;
+  --gutter: clamp(28px, 5.5cqw, 144px);
+  --head: clamp(76px, 6.9cqw, 104px);
+  --foot: clamp(68px, 6.5cqw, 106px);
+  --lightness: 1.06;
+  --frame: max(var(--frame-height), 650px);
+  --floor: calc(var(--frame) - var(--head) - var(--foot));
+  color-scheme: dark;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  position: relative;
+  font: 400 16px/1.55 var(--body);
+  letter-spacing: normal;
+  text-align: left;
+  width: 100%;
+  min-height: var(--frame);
+  color: var(--text);
+  background: var(--ink);
+  overflow: clip;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+  overflow-wrap: normal;
+}
+
+.jcp.atlas .sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      ellipse 53% 58% at 33% 45%,
+      #0e2941a1,
+      transparent),
+    linear-gradient(
+      135deg,
+      #07162a,
+      #061629 55%,
+      #071b2c);
+  pointer-events: none;
+}
+
+.jcp .sky i {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  background: #b9dcff;
+  border-radius: 50%;
+}
+
+.jcp :where(a, button, nav, main, div, article, section, svg, i, em, p, h1, h2, h3, strong, small, span, footer, summary, details, header) {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-decoration: none;
+}
+
+.jcp [hidden] {
+  display: none !important;
+}
+
+.jcp :where(a):any-link {
+  color: inherit;
+  text-underline-offset: auto;
+}
+
+.jcp :is(a, button, summary) {
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.jcp button {
+  font: inherit;
+  text-transform: none;
+  appearance: none;
+  border-radius: 0;
+}
+
+.jcp :is(a, button, summary):focus-visible {
+  outline: 3px solid var(--decor);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.jcp :is(a, button, summary):active {
+  opacity: 0.8;
+}
+
+.jcp :is(a, button, summary):hover {
+  color: var(--decor);
+}
+
+.jcp ::selection {
+  background: #ffd889;
+  color: #102337;
+}
+
+.jcp .glyph {
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  vertical-align: middle;
+}
+
+.jcp .g-out {
+  width: 0.94em;
+  height: 0.94em;
+  margin-left: 0.36em;
+  vertical-align: -0.035em;
+}
+
+.jcp .skip-link {
+  position: absolute;
+  z-index: 20;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--gold);
+}
+
+.jcp .skip-link:not(:focus),
+.jcp .alias,
+.jcp .announcer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.jcp .identity,
+.jcp .direct,
+.jcp .resume,
+.jcp .motion,
+.jcp .socials,
+.jcp .minor,
+.jcp .major,
+.jcp .actions,
+.jcp .return,
+.jcp .next,
+.jcp .profession,
+.jcp .contacts a,
+.jcp .case-eyebrow,
+.jcp .read {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Masthead and primary navigation */
+.jcp .mast {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4cqw, 78px);
+  height: var(--head);
+  flex: 0 0 var(--head);
+  padding: 0 var(--gutter);
+  position: relative;
+  z-index: 12;
+}
+
+.jcp.atlas .mast {
+  color: #ecf2f6;
+}
+
+.jcp.atlas .mast::after {
+  content: "";
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 0;
+  height: 1px;
+  background:
+    linear-gradient(
+      90deg,
+      #aba88e55,
+      #bcc4b72b 70%,
+      #e9d29459);
+}
+
+.jcp .identity {
+  min-height: 44px;
+  font: 600 clamp(21px, 1.85cqw, 34px)/1 var(--serif);
+  color: var(--paper);
+  letter-spacing: -0.042em;
+  gap: 9px;
+  white-space: nowrap;
+  margin-right: auto;
+}
+
+.jcp .crest {
+  display: block;
+  background: var(--brand-mark) center/contain no-repeat;
+  aspect-ratio: 0.94;
+  width: clamp(37px, 3.35cqw, 56px);
+  margin-left: -0.3em;
+}
+
+.jcp .direct {
+  gap: clamp(20px, 3cqw, 57px);
+  align-self: stretch;
+}
+
+.jcp .direct a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 44px;
+  font-weight: 500;
+  font-size: clamp(14px, 1.08cqw, 19px);
+  transition: color 0.18s;
+}
+
+.jcp .direct a[aria-current] {
+  color: var(--decor);
+}
+
+.jcp .direct a[aria-current]::after {
+  content: "";
+  position: absolute;
+  background: var(--decor);
+  width: 6px;
+  height: 6px;
+  left: calc(50% - 3px);
+  top: calc(50% + 17px);
+  transform: rotate(45deg);
+}
+
+.jcp .resume {
+  gap: 0.6em;
+  justify-content: center;
+  min-height: 44px;
+  font-size: clamp(14px, 1.04cqw, 18px);
+  letter-spacing: 0.003em;
+  line-height: 1.2;
+  font-weight: 600;
+  border: 1px solid #efcb80a1;
+  border-radius: 7px;
+  color: var(--decor);
+  padding: 0.85em 1.22em;
+}
+
+.jcp .resume:hover {
+  background: #f4cf8514;
+  border-color: currentColor;
+}
+
+.jcp .open-menu,
+.jcp .links {
+  display: none;
+}
+
+.jcp .g-menu,
+.jcp .g-close {
+  stroke-width: 1.65;
+}
+
+/* Journal and introduction */
+.jcp .journey {
+  flex: 1;
+  display: flex;
+}
+
+.jcp.atlas .journey {
+  align-items: center;
+  min-height: var(--floor);
+}
+
+.jcp .reader {
+  --measure: clamp(14.5px, 1.13cqw, 19.5px);
+  position: relative;
+  z-index: 3;
+  font: 400 var(--measure)/1.55 var(--body);
+  color: var(--ash);
+}
+
+.jcp.atlas .reader {
+  transition: opacity 0.18s;
+  padding-left: var(--gutter);
+  width: 45cqw;
+  pointer-events: none;
+}
+
+.jcp.atlas .reader :is(a, summary, details, article, h1, h2, h3, p) {
+  pointer-events: auto;
+}
+
+.jcp .spread {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+  scroll-margin-top: calc(var(--head) + 10px);
+}
+
+.jcp.atlas .spread:not(.introduction) {
+  width: min(38cqw, 740px);
+  padding-block: 1.15em;
+}
+
+.jcp.atlas .spread.introduction {
+  padding-block: 2em 1.2em;
+}
+
+.jcp .profession,
+.jcp small,
+.jcp .case-eyebrow,
+.jcp .cap {
+  font: 500 clamp(11px, 0.88cqw, 15px)/1.4 var(--mono);
+  letter-spacing: 0.145em;
+  text-transform: uppercase;
+  color: var(--decor);
+}
+
+.jcp .profession {
+  gap: 1em;
+  letter-spacing: 0.16em;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+
+.jcp .profession .glyph {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+.jcp h1,
+.jcp h2,
+.jcp h3 {
+  font-family: var(--serif);
+  color: var(--text);
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.jcp h1 {
+  font-weight: 480;
+  font-size: clamp(55px, 6.05cqw, 135px);
+  line-height: 0.995;
+  letter-spacing: -0.057em;
+  margin: 0.27em 0 0.29em -0.045em;
+  white-space: nowrap;
+  font-optical-sizing: auto;
+}
+
+.jcp h1 em {
+  font-style: italic;
+  font-weight: 410;
+  letter-spacing: -0.06em;
+  color: var(--decor);
+}
+
+.jcp .pitch {
+  max-width: 24em;
+  font-size: clamp(17px, 1.365cqw, 25px);
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.jcp .pitch strong {
+  color: var(--text);
+  font-weight: 550;
+}
+
+.jcp .actions {
+  flex-wrap: wrap;
+  gap: clamp(20px, 2.1cqw, 40px);
+  margin-top: 1.95em;
+}
+
+.jcp .major,
+.jcp .minor {
+  justify-content: center;
+  min-height: 48px;
+  gap: 0.8em;
+  line-height: 1.2;
+  font-size: clamp(14px, 1.08cqw, 19px);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.jcp .major {
+  background: var(--decor);
+  color: var(--accent-text);
+  border-radius: 7px;
+  padding: 1.07em 1.45em;
+  transition: background 0.18s, transform 0.18s;
+}
+
+.jcp .major:hover {
+  color: var(--accent-text);
+  background: #ffe1a0;
+  transform: translateY(-2px);
+}
+
+.jcp .major .glyph,
+.jcp .next .glyph,
+.jcp .read .glyph {
+  transition: transform 0.2s;
+}
+
+.jcp :is(.major, .next, .case-study):hover .g-arrow {
+  transform: translateX(3px);
+}
+
+.jcp .minor {
+  font-weight: 540;
+  color: var(--text);
+  gap: 0.65em;
+}
+
+.jcp .minor .glyph {
+  color: var(--decor);
+}
+
+.jcp.atlas .feature {
+  margin-top: clamp(32px, 4.1cqw, 70px);
+  width: min(35.5cqw, 620px);
+  border-image:
+    linear-gradient(
+      90deg,
+      #dcb57566,
+      #dcb57516) 1;
+  border-style: solid;
+  border-width: 1px 0 0;
+  position: relative;
+  padding-top: clamp(20px, 2cqw, 36px);
+}
+
+.jcp.atlas .feature::before {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  top: -3.5px;
+  left: 0;
+  transform: rotate(45deg);
+  background: var(--gold);
+}
+
+.jcp.atlas .award {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(13px, 1.2cqw, 22px);
+  color: var(--gold);
+  min-height: 48px;
+}
+
+.jcp.atlas .award:hover .award-title {
+  color: var(--gold);
+}
+
+.jcp.atlas .prize {
+  flex: none;
+  width: clamp(48px, 4.1cqw, 76px);
+  height: auto;
+}
+
+.jcp.atlas .award-copy {
+  display: grid;
+  gap: 0.32em;
+}
+
+.jcp.atlas .award small {
+  letter-spacing: 0.13em;
+  font-size: clamp(10px, 0.79cqw, 14px);
+}
+
+.jcp.atlas .award-title {
+  font: 500 clamp(14px, 1.19cqw, 20px)/1.3 var(--body);
+  letter-spacing: -0.018em;
+  color: var(--text);
+}
+
+.jcp.atlas .award .g-out {
+  color: var(--gold);
+}
+
+/* Chapters and contact links */
+.jcp h2 {
+  font-size: clamp(42px, 4.4cqw, 86px);
+  line-height: 1.03;
+  letter-spacing: -0.055em;
+  margin: 0 0 0.5em -0.035em;
+}
+
+.jcp h3 {
+  font-size: 1.56em;
+  line-height: 1.2;
+  letter-spacing: -0.038em;
+}
+
+.jcp .lead {
+  font-size: 1.13em;
+  line-height: 1.56;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.3em;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.jcp .entries article {
+  padding: 1.23em 0 1.35em;
+  border-top: 1px solid var(--line);
+}
+
+.jcp .entries h3 {
+  margin-bottom: 0.27em;
+}
+
+.jcp .skills .lead {
+  font-size: 1em;
+  margin-bottom: 1em;
+}
+
+.jcp .skills .entries article {
+  padding-block: 0.8em;
+}
+
+.jcp .skills .entries h3 {
+  font-size: 1.32em;
+}
+
+.jcp .entries article p {
+  max-width: 40em;
+  text-wrap: pretty;
+}
+
+.jcp .entries strong {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+  margin: 0.4em 0 0.5em;
+  font-size: 0.97em;
+}
+
+.jcp .entries small {
+  display: block;
+  margin: 0 0 0.8em;
+}
+
+.jcp .return,
+.jcp .next,
+.jcp .read {
+  min-height: 44px;
+  gap: 0.62em;
+  color: var(--decor);
+  font-size: 0.95em;
+  font-weight: 600;
+}
+
+.jcp .return {
+  margin: 0 0 1.1em;
+}
+
+.jcp .next {
+  margin-top: 1.1em;
+}
+
+.jcp :is(.next, .return, .case-study):hover,
+.jcp a:hover .read {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.jcp .case-study {
+  display: block;
+  position: relative;
+  border-top: 1px solid var(--line);
+  padding: 0.9em 0 0.28em;
+}
+
+.jcp .case-eyebrow {
+  gap: 0.62em;
+  font-size: 0.78em;
+  letter-spacing: 0.135em;
+}
+
+.jcp .case-eyebrow .glyph {
+  width: 1.55em;
+  height: 1.55em;
+}
+
+.jcp .case-study h3 {
+  margin: 0.36em 0 0.44em;
+  font-size: 1.84em;
+}
+
+.jcp .case-study .g-out,
+.jcp .side .g-out {
+  color: var(--decor);
+  width: 0.75em;
+  height: 0.75em;
+  vertical-align: 0.02em;
+}
+
+.jcp .case-study p {
+  color: var(--ash);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.jcp .case-study:hover {
+  text-decoration: none;
+}
+
+.jcp .case-study:hover h3 {
+  color: var(--decor);
+}
+
+.jcp .cap {
+  letter-spacing: 0.125em;
+  font-size: 0.785em;
+}
+
+.jcp details {
+  border-top: 1px solid var(--line);
+}
+
+.jcp details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.jcp summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1em;
+  list-style: none;
+  font-weight: 530;
+  color: var(--text);
+}
+
+.jcp summary::-webkit-details-marker {
+  display: none;
+}
+
+.jcp summary .glyph {
+  color: var(--decor);
+  transition: transform 0.2s;
+}
+
+.jcp details[open] .glyph {
+  transform: rotate(45deg);
+}
+
+.jcp details p {
+  margin-bottom: 1.25em;
+  max-width: 41em;
+  text-wrap: pretty;
+}
+
+.jcp .contacts {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.jcp .contacts a {
+  gap: 1em;
+  color: var(--text);
+  min-height: max(48px, 3.6em);
+  border-block-start: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.jcp .contacts .glyph {
+  color: var(--decor);
+  flex: none;
+}
+
+.jcp .contacts .g-out {
+  margin-left: auto;
+}
+
+.jcp .contacts a:hover {
+  color: var(--decor);
+}
+
+.jcp.atlas .work .cap {
+  margin: 0.6em 0 0.8em;
+}
+
+.jcp.atlas .work .return {
+  margin: 0 0 0.5em;
+}
+
+.jcp.atlas .work .next {
+  margin-top: 0.6em;
+}
+
+.jcp.atlas .work h2 {
+  margin-bottom: 0.4em;
+}
+
+.jcp.atlas .work summary {
+  min-height: max(44px, 2.85em);
+}
+
+.jcp .case-study:visited .read,
+.jcp .award:visited .g-out {
+  color: #e8bd99;
+}
+
+.jcp .entries h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.jcp .side .entries h3 a {
+  font-size: 0.95em;
+}
+
+.jcp .entries a .g-out {
+  flex: none;
+}
+
+.jcp .side h3 {
+  margin-block: 0 0.12em;
+}
+
+.jcp details[open] p {
+  margin-top: 0.48em;
+}
+
+/* Footer and motion controls */
+.jcp.atlas .ending {
+  isolation: isolate;
+  z-index: 6;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.1em;
+  padding-inline: var(--gutter);
+  height: var(--foot);
+  pointer-events: none;
+}
+
+.jcp.atlas .ending :is(a, button) {
+  pointer-events: auto;
+}
+
+.jcp .socials {
+  position: relative;
+  margin-left: -10px;
+  gap: clamp(0px, 0.5cqw, 10px);
+}
+
+.jcp .socials a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: #c7d3dd;
+  width: 44px;
+  height: 44px;
+}
+
+.jcp .socials a:hover {
+  color: var(--gold);
+}
+
+.jcp .socials .glyph {
+  width: clamp(19px, 1.47cqw, 26px);
+  height: auto;
+}
+
+.jcp .horizon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--decor);
+  flex: 1;
+  gap: 14px;
+}
+
+.jcp .horizon i {
+  display: block;
+  height: 1px;
+  flex: 1;
+  background:
+    linear-gradient(
+      90deg,
+      #bda87333,
+      #bda8737a);
+}
+
+.jcp .horizon i:last-child {
+  transform: scaleX(-1);
+}
+
+.jcp .horizon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.jcp.atlas[data-current]:not([data-current=home]) .ending {
+  height: calc(var(--foot) * 0.8);
+}
+
+.jcp.atlas[data-current]:not([data-current=home]) .journey {
+  min-height: calc(var(--floor) + var(--foot) * 0.2);
+}
+
+.jcp .motion {
+  color: #e6ebf0;
+  gap: 8px;
+  min-height: 44px;
+  justify-content: center;
+  font-weight: 500;
+  font-size: clamp(13px, 1cqw, 16px);
+  text-shadow: 0 1px 4px #031125;
+}
+
+.jcp .motion .glyph {
+  width: 1.78em;
+  height: 1.78em;
+  border: 1px solid #f8eac08c;
+  padding: 0.34em;
+  border-radius: 50%;
+}
+
+.jcp .motion .g-play,
+.jcp.paused .motion .g-pause {
+  display: none;
+}
+
+.jcp.paused .motion .g-play {
+  display: block;
+}
+
+.jcp .socials a::after {
+  content: attr(aria-label);
+  display: block;
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  translate: -50% 0;
+  font: 500 12px/1 var(--body);
+  padding: 8px 11px;
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--gold);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.jcp .socials a:is(:focus-visible, :hover)::after {
+  opacity: 1;
+}
+
+.jcp .socials a:first-child::after {
+  translate: -38% 0;
+}
+
+/* Map layers and trails */
+.jcp .world {
+  --decor: var(--gold);
+  --marksize: clamp(12px, 1.01cqw, 19px);
+  isolation: isolate;
+  color: #fff7e6;
+  user-select: none;
+}
+
+.jcp.atlas .world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--frame);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.jcp .terrain {
+  position: absolute;
+  aspect-ratio: 3/2;
+  transform: translate(-50%, -50%);
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.jcp.atlas .terrain {
+  container: terrain / inline-size;
+  width: clamp(76cqw, calc(var(--frame) * 1.36), 95cqw);
+  top: calc(50% + var(--head) * 0.43);
+  left: 69cqw;
+}
+
+.jcp .art,
+.jcp .shade,
+.jcp .tracks,
+.jcp .stops {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.jcp .art {
+  background: var(--paint) center/100% 100% no-repeat;
+  filter: brightness(var(--lightness)) saturate(1.045);
+}
+
+.jcp .shade {
+  z-index: 1;
+}
+
+.jcp.atlas .shade {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 7%,
+      #06142570 17%,
+      #06142540 27%,
+      transparent 37%),
+    linear-gradient(
+      0deg,
+      #06142594,
+      transparent 12%);
+  mask-image:
+    linear-gradient(
+      180deg,
+      transparent,
+      black 14%,
+      black 92%,
+      transparent);
+}
+
+.jcp.atlas .art {
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      #0002 9%,
+      #0009 21%,
+      #000e 29%,
+      black 38%),
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      #000c 3.5%,
+      black 9%,
+      black 91%,
+      transparent 100%);
+  mask-composite: intersect;
+}
+
+#charlie-atlas .art > canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#charlie-atlas .art > .rivers {
+  image-rendering: pixelated;
+}
+
+.jcp.atlas .tracks {
+  z-index: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 1 18;
+  filter: drop-shadow(0 1px 2px #07111ee6);
+  opacity: 1;
+}
+
+.jcp.atlas .tracks path {
+  transition: opacity 0.14s;
+  opacity: 1;
+}
+
+.jcp.atlas .tracks .paths {
+  stroke: #fff1b9;
+  stroke-width: 3.8;
+  stroke-dasharray: 1 19;
+  opacity: 0.58;
+}
+
+.jcp.atlas .tracks .preview-trail {
+  stroke: #ffe189;
+  stroke-width: 5.5;
+  stroke-dasharray: 1 14;
+  opacity: 0.9;
+}
+
+.jcp.atlas .tracks .trail {
+  stroke: #ffe297;
+  stroke-width: 5.8;
+  stroke-dasharray: 1 13;
+  opacity: 0.93;
+}
+
+.jcp.atlas .tracks .walked {
+  stroke: #ffdc77;
+  stroke-width: 3.7;
+  filter: drop-shadow(0 0 4px #ffbc45);
+  opacity: 0.88;
+}
+
+.jcp.atlas:not(.walking) .tracks .walked,
+.jcp.atlas:not(.walking) .tracks .trail {
+  opacity: 0;
+}
+
+/* Destination labels */
+.jcp .stops {
+  z-index: 6;
+  font-size: var(--marksize);
+}
+
+.jcp.atlas .stops {
+  isolation: isolate;
+}
+
+.jcp .stop {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  justify-content: center;
+  align-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  pointer-events: auto;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  left: var(--x);
+  top: var(--y);
+  white-space: nowrap;
+}
+
+.jcp .stop span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.57em;
+  background: #061625ed;
+  color: #fff5d9;
+  font-size: 1em;
+  font-weight: 550;
+  line-height: 1.22;
+  padding: 0.53em 0.85em;
+  border: 1px solid #e9cf858a;
+  border-radius: 5px;
+  transition: transform 0.18s, background 0.18s;
+}
+
+.jcp .stop i {
+  display: block;
+  width: 0.45em;
+  aspect-ratio: 1;
+  transform: rotate(45deg);
+  background: #ffdc87;
+  box-shadow: 0 0 6px #ef9906;
+}
+
+.jcp .stop:is([aria-current], :hover, :focus-visible) span {
+  color: #1b2831;
+  background: #ffe19e;
+  border-color: #fff6bd;
+}
+
+.jcp .stop:is([aria-current], :hover, :focus-visible) i {
+  background: #1b2831;
+  box-shadow: none;
+}
+
+.jcp.atlas .stop {
+  transition: translate 0.18s ease, opacity 0.12s;
+}
+
+.jcp.atlas .stop span {
+  position: relative;
+  box-shadow: 0 3px 8px #0113229e;
+}
+
+.jcp.atlas .stop:is(:hover, :focus-visible):not([aria-current]) span {
+  transform: translateY(-2px);
+}
+
+.jcp.atlas .stop[aria-current] span {
+  border-color: #fff6c9;
+  background: #ffe3a5;
+}
+
+.jcp.atlas .stop[aria-current]:not(.camp) span::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  margin-left: -4px;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: #ffe3a5;
+  border-left: 1px solid #fff6c9;
+  border-top: 1px solid #fff6c9;
+}
+
+.jcp.atlas .stop.camp {
+  border-radius: 30%;
+}
+
+.jcp.atlas .stop.camp span {
+  background: #102314ea;
+  border-color: #f8e3a485;
+  color: #fff2d5;
+  border-radius: 28px;
+}
+
+.jcp.atlas .stop.camp:hover span {
+  background: #314628;
+}
+
+.jcp.atlas .stop.camp[aria-current],
+.jcp.atlas:not(.ready) .camp {
+  width: 7.25%;
+  height: 11.1%;
+  translate: 0 -39%;
+}
+
+.jcp.atlas .camp[aria-current] span,
+.jcp.atlas:not(.ready) .camp span {
+  visibility: hidden;
+}
+
+.jcp.atlas .stop:hover,
+.jcp.atlas .stop:focus-visible {
+  z-index: 8;
+}
+
+.jcp.atlas.walking .camp:not(:focus-visible):not(:hover) {
+  opacity: 0.35;
+}
+
+.jcp.atlas .world .stops .stop {
+  font-size: var(--marksize);
+}
+
+/* Extend the label hit areas over the painted buildings. */
+.jcp.atlas .stop:not(.camp)::before {
+  content: "";
+  display: block;
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  width: 8.5cqw;
+  height: 9.75cqw;
+  background: none;
+  z-index: 0;
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateX(-50%);
+  border-radius: 40% 40% 10% 10%;
+}
+
+.jcp.atlas .stop:not(.camp)[aria-current]::before {
+  bottom: 100%;
+}
+
+.jcp.atlas .stop-selected-work:not(.camp)::before {
+  height: 14.25cqw;
+  width: 10.6cqw;
+}
+
+.jcp.atlas .stop-experience:not(.camp)::before {
+  height: 13.15cqw;
+  width: 11.5cqw;
+}
+
+.jcp.atlas .stop-about:not(.camp)::before {
+  height: 8.6cqw;
+  width: 8.5cqw;
+}
+
+.jcp.atlas .stop-optional-quests:not(.camp)::before,
+.jcp.atlas .stop-loadout:not(.camp)::before {
+  height: 11.5cqw;
+}
+
+.jcp.atlas .stop-party-invite:not(.camp)::before {
+  bottom: calc(50% - 2.6cqw);
+  height: 7cqw;
+  width: 9.1cqw;
+  transform: translateX(-3%);
+}
+
+.jcp.atlas .stop-party-invite:not(.camp)[aria-current]::before {
+  bottom: calc(100% - 2cqw);
+}
+
+/* Anchor the traveller at the feet. The coat and boots share the same sprite. */
+.jcp.atlas .traveller {
+  transition: width 0.21s ease;
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 49.8046875%);
+  width: 4.25%;
+  height: auto;
+  min-width: 23px;
+  aspect-ratio: 2/3;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.jcp .traveller .ground {
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 84%;
+  aspect-ratio: 2.9;
+  border-radius: 100%;
+  box-shadow: 0 0 11px #ffcf4f80, inset 0 0 11px #ffc85b5c;
+  background: #ffcc602e;
+  border: clamp(1px, 0.145cqw, 2.5px) solid #ffeba7;
+}
+
+.jcp .traveller .person {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: auto 0 -2.25%;
+  transform-origin: center 97.7%;
+  transform: translateY(var(--up, 0px)) scaleX(var(--face, 1));
+  filter: drop-shadow(0 3px 2px #0011239f);
+}
+
+.jcp .traveller .person i {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: var(--sprite) center/100% 100% no-repeat;
+}
+
+.jcp .traveller .coat {
+  z-index: 1;
+  clip-path: inset(0 0 28.7% 0);
+  transform: translateY(var(--bob, 0));
+}
+
+.jcp .traveller .left-boot {
+  clip-path: inset(70% 50% 0 0);
+  transform-origin: 38% 71%;
+  transform: rotate(var(--leg, 0deg)) translateY(var(--heel, 0));
+}
+
+.jcp .traveller .right-boot {
+  clip-path: inset(70% 0 0 50%);
+  transform-origin: 63% 71%;
+  transform: rotate(calc(-1 * var(--leg, 0deg))) translateY(var(--toe, 0));
+}
+
+.jcp.walking .traveller .ground {
+  width: 71%;
+  border-color: #fbd68d94;
+  box-shadow: 0 1px 7px #14181366;
+  background: #0211216b;
+}
+
+.jcp .traveller.landed .ground::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1.5px solid #fff1b1;
+  border-radius: 50%;
+  animation: atlas-arrive 0.57s ease-out forwards;
+}
+
+@keyframes atlas-arrive {
+  from {
+    opacity: 1;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+.jcp.atlas:not(.walking):is([data-current=home], :not(.ready)) .traveller {
+  width: 4.78%;
+}
+
+.jcp.atlas .stops .stop.camp[aria-current]:is(:focus-visible, :hover) ~ .traveller .ground {
+  background: #ffda6788;
+}
+
+/* Selection, motion preferences and keyboard focus */
+.jcp.atlas.switching .world {
+  z-index: 7;
+}
+
+.jcp.atlas.switching .reader {
+  opacity: 0.22;
+}
+
+.jcp.atlas.paused .reader {
+  transition: none;
+}
+
+#charlie-atlas .jcp.atlas :is(.reader, .world, .journey) {
+  overflow-anchor: none;
+}
+
+.jcp:is(.paused, .sleeping) .traveller .ground::after {
+  display: none;
+}
+
+.jcp:is(.paused, .sleeping) .world * {
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jcp *,
+  .jcp *::before,
+  .jcp *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.jcp a[aria-current]:focus-visible,
+.jcp a:focus-visible {
+  outline-offset: 2px;
+}
+
+.jcp .world a:focus-visible {
+  outline: 2px solid #fff0aa;
+  box-shadow: 0 0 0 4px #00192d;
+}
+
+.jcp .links a:focus-visible {
+  outline-offset: -4px;
+}
+
+.jcp details summary:focus-visible {
+  outline-offset: 1px;
+}
+
+.jcp .side h3 a:focus-visible {
+  outline-offset: 3px;
+}
+
+.jcp .case-study:focus-visible {
+  outline-offset: 5px;
+}
+
+.jcp .direct a:focus-visible {
+  outline-offset: -1px;
+}
+
+/* Without scripting support the journal is a full document, with a sticky map. */
+@media not all and (scripting: enabled) {
+  .jcp.atlas:not(.ready) .world {
+    align-self: start;
+    margin-left: auto;
+    position: sticky;
+    flex: 1;
+    overflow: clip;
+    top: 0;
+  }
+
+  .jcp.atlas:not(.ready) .terrain {
+    left: 50%;
+    width: 85cqw;
+  }
+
+  .jcp:not(.ready) .open-menu,
+  .jcp:not(.ready) .motion {
+    display: none;
+  }
+
+  .jcp.atlas:not(.ready) .reader {
+    pointer-events: auto;
+  }
+
+  .jcp.atlas:not(.ready) .journey {
+    align-items: flex-start;
+  }
+
+  .jcp.atlas:not(.ready) .spread {
+    border-block-end: 1px solid #d4b3654f;
+  }
+}
+
+/* Reserve control space until hydration. Native fragments keep working even
+   if the client bundle never arrives. Without :has(), leave all chapters open. */
+@media (scripting: enabled) {
+  .jcp:not(.ready) :is(.open-menu, .motion) {
+    visibility: hidden;
+  }
+
+  @supports selector(:has(:target)) {
+    .jcp:not(.ready) .spread:not(.introduction):not(:target),
+    .jcp:not(.ready) .reader:has(.spread:target) .introduction:not(:target) {
+      display: none;
+    }
+
+    .jcp:not(.ready) .spread:target {
+      scroll-margin-top: var(--frame);
+    }
+
+    @container island (max-width: 880px) {
+      #charlie-atlas .jcp.atlas:not(.ready):not(:has(.spread:not(.introduction):target)) .traveller {
+        width: 5.1%;
+        min-width: 26px;
+      }
+
+      .jcp:not(.ready):has(.spread:not(.introduction):target) .world {
+        order: -1;
+      }
+    }
+  }
+}
+
+/* Desktop layout and compact heights */
+.jcp.atlas.ready .spread:not(.introduction) h2 {
+  font-size: clamp(39px, 3.8cqw, 77px);
+}
+
+#charlie-atlas .jcp.ready .spread {
+  scroll-margin-top: var(--frame);
+}
+
+@container island (min-width: 881px) {
+  .jcp .mast .direct a {
+    min-width: 44px;
+  }
+
+  .jcp.atlas .award:hover .g-out {
+    transform: translate(2px, -2px);
+  }
+
+  .jcp .award .g-out {
+    transition: transform 0.19s;
+  }
+
+  .jcp.atlas .reader {
+    z-index: 4;
+  }
+
+  .jcp.atlas .world {
+    overflow: clip;
+  }
+
+  .jcp.atlas .stop:not(.camp)[aria-current] {
+    translate: 0 calc(50% + 0.51cqw);
+  }
+
+  .jcp.atlas.ready .profile .entries article {
+    padding-block: 1.04em;
+  }
+
+  .jcp.atlas.ready .profile .lead {
+    margin-bottom: 1em;
+  }
+
+  #charlie-atlas .jcp.atlas.ready :is(.profile, .skills) {
+    padding-block: 0.65em;
+  }
+
+  /* Keep the five groups readable on wide, short laptop displays. */
+  .jcp.atlas.ready .spread.skills {
+    font-size: clamp(14.5px, 1.8svh, var(--measure));
+  }
+
+  .jcp.atlas.ready .skills .entries article {
+    padding-block: 0.6em;
+  }
+
+  .jcp.atlas.ready .skills .return {
+    margin-bottom: 0.55em;
+  }
+
+  .jcp.atlas.ready .skills .next {
+    margin-top: 0.65em;
+  }
+}
+
+@container island (min-width: 881px) and (max-width: 1100px) {
+  .jcp.atlas .reader {
+    width: 47cqw;
+  }
+
+  .jcp.atlas .spread:not(.introduction) {
+    width: 41cqw;
+  }
+
+  .jcp.atlas .terrain {
+    left: 71cqw;
+    width: min(95cqw, calc(var(--frame) * 1.32));
+  }
+
+  .jcp.atlas .feature {
+    width: 40cqw;
+  }
+
+  .jcp.atlas .pitch {
+    font-size: 16.5px;
+    max-width: 23em;
+  }
+
+  .jcp .direct {
+    gap: 2.5cqw;
+  }
+
+  .jcp .mast {
+    gap: 3cqw;
+  }
+
+  .jcp .major,
+  .jcp .minor {
+    font-size: 14px;
+  }
+
+  .jcp .major {
+    padding-inline: 1.16em;
+  }
+}
+
+@media (max-height: 800px) {
+  :where(#charlie-atlas).standalone .atlas .feature {
+    margin-top: 2.3em;
+    padding-top: 1.5em;
+  }
+
+  :where(#charlie-atlas).standalone .atlas .actions {
+    margin-top: 1.45em;
+  }
+
+  :where(#charlie-atlas).standalone .atlas h1 {
+    font-size: clamp(54px, 5.85cqw, 95px);
+    margin-block: 0.22em 0.27em;
+  }
+
+  :where(#charlie-atlas).standalone .atlas .spread:not(.introduction) {
+    font-size: min(1.12cqw, 16px);
+    padding-block: 0.65em;
+  }
+
+  :where(#charlie-atlas).standalone .atlas .work :is(.return, .next, .read) {
+    min-height: 38px;
+  }
+
+  @container island (min-width: 881px) {
+    #charlie-atlas.standalone .jcp.atlas {
+      --head: clamp(66px, 5.6cqw, 78px);
+      --foot: clamp(61px, 5.4cqw, 76px);
+    }
+    #charlie-atlas.standalone .atlas .spread.work {
+      padding-block: 0.4em;
+    }
+    #charlie-atlas.standalone .atlas .work .return {
+      margin-bottom: 0.15em;
+    }
+    #charlie-atlas.standalone .atlas .work .cap {
+      margin-block: 0.42em 0.65em;
+    }
+    #charlie-atlas.standalone .atlas .work h2 {
+      font-size: clamp(38px, 3.5cqw, 49px);
+    }
+    #charlie-atlas.standalone .atlas .work .case-study {
+      padding-top: 0.72em;
+    }
+    #charlie-atlas.standalone .atlas .work .next {
+      margin-top: 0.42em;
+    }
+    #charlie-atlas.standalone .atlas .work summary {
+      min-height: 43px;
+    }
+    .jcp.atlas.ready .profile .entries article {
+      padding-block: 0.74em;
+    }
+    .jcp.atlas.ready .skills .entries article {
+      padding-block: 0.5em;
+    }
+    .jcp.atlas.ready .profile .return {
+      margin-bottom: 0.55em;
+    }
+    .jcp.atlas.ready .profile .next {
+      margin-top: 0.65em;
+    }
+    .jcp.atlas.ready .profile .lead {
+      font-size: 1.04em;
+      margin-bottom: 0.75em;
+    }
+
+  }
+}
+
+@media (min-height: 990px) {
+  :where(#charlie-atlas).standalone .atlas .terrain {
+    width: clamp(75cqw, calc(var(--frame) * 1.37), 96cqw);
+  }
+}
+
+/* Small screens put the island above the selected chapter after navigation. */
+@container island (max-width: 880px) {
+  #charlie-atlas .jcp {
+    --gutter: clamp(21px, 6cqw, 54px);
+    --head: 70px;
+    --foot: 62px;
+    --frame: var(--frame-height);
+  }
+
+  .jcp .mast {
+    gap: 14px;
+    justify-content: space-between;
+  }
+
+  .jcp .identity {
+    font-size: 24px;
+    gap: 6px;
+  }
+
+  .jcp .identity .crest {
+    width: 37px;
+  }
+
+  .jcp .direct {
+    display: none;
+  }
+
+  .jcp .resume {
+    gap: 0.52em;
+    padding: 0.6em 0.92em;
+    font-size: 14px;
+    border: 0;
+  }
+
+  .jcp .open-menu {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    color: var(--text);
+    margin-right: -10px;
+  }
+
+  .jcp .open-menu .glyph {
+    width: 26px;
+    height: 26px;
+  }
+
+  .jcp .open-menu[aria-expanded=false] .g-close,
+  .jcp .open-menu[aria-expanded=true] .g-menu {
+    display: none;
+  }
+
+  .jcp .mast .links {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--ink);
+    padding: 6px var(--gutter) 22px;
+    box-shadow: 0 18px 26px #06132244;
+    max-height: calc(var(--frame) - var(--head));
+    overflow: auto;
+  }
+
+  .jcp .links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--text);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .jcp .links a[aria-current] {
+    color: var(--decor);
+  }
+
+  .jcp .links .glyph {
+    width: 18px;
+    color: var(--decor);
+  }
+
+  .jcp .journey,
+  .jcp.atlas:not(.ready) .journey {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  .jcp.atlas .journey,
+  .jcp.atlas[data-current]:not([data-current=home]) .journey {
+    min-height: auto;
+  }
+
+  #charlie-atlas .jcp .reader {
+    --measure: 16px;
+    width: 100%;
+    padding: 0 var(--gutter);
+    overflow: visible;
+  }
+
+  #charlie-atlas .jcp .spread:not(.introduction),
+  #charlie-atlas .jcp .spread {
+    width: min(100%, 590px);
+    margin: 0 auto;
+    font-size: 16px;
+    padding-block: 23px 20px;
+  }
+
+  #charlie-atlas .jcp .introduction {
+    padding-top: clamp(27px, 5.25cqw, 45px);
+    padding-bottom: 6px;
+  }
+
+  .jcp .profession {
+    font-size: clamp(11px, 2.9cqw, 13px);
+    letter-spacing: 0.13em;
+    gap: 0.75em;
+  }
+
+  .jcp .introduction .profession {
+    display: flex;
+  }
+
+  #charlie-atlas .jcp h1 {
+    font-size: clamp(43px, 12.1cqw, 78px);
+    margin: 0.25em -0.03em 0.27em -0.035em;
+    letter-spacing: -0.052em;
+    line-height: 0.99;
+  }
+
+  #charlie-atlas .jcp .pitch {
+    font-size: clamp(16px, 3.8cqw, 19px);
+    line-height: 1.49;
+    max-width: 25em;
+  }
+
+  #charlie-atlas .jcp .actions {
+    margin-top: 1.22em;
+    gap: clamp(19px, 6cqw, 32px);
+  }
+
+  #charlie-atlas .jcp .major,
+  #charlie-atlas .jcp .minor {
+    font-size: clamp(14px, 3.5cqw, 16px);
+    min-height: 47px;
+    gap: 0.62em;
+  }
+
+  #charlie-atlas .jcp .major {
+    padding: 0.94em 1.2em;
+  }
+
+  #charlie-atlas .jcp.atlas .feature {
+    width: 100%;
+    margin-top: 23px;
+    padding-top: 15px;
+    max-width: 490px;
+  }
+
+  .jcp.atlas .award {
+    gap: 12px;
+    min-height: 44px;
+    width: 100%;
+  }
+
+  .jcp.atlas .award .prize {
+    width: 43px;
+  }
+
+  .jcp.atlas .award small {
+    font-size: 10.5px;
+  }
+
+  .jcp.atlas .award .award-copy {
+    gap: 3px;
+  }
+
+  .jcp.atlas .award-title {
+    font-size: clamp(13px, 3.55cqw, 16px);
+  }
+
+  #charlie-atlas .jcp.atlas .world {
+    position: relative;
+    height: clamp(340px, 103cqw, 585px);
+    overflow: clip;
+    flex: none;
+  }
+
+  #charlie-atlas .jcp.atlas .terrain {
+    width: min(158cqw, 895px);
+    left: 50%;
+    top: 50%;
+    height: auto;
+  }
+
+  .jcp.atlas .shade {
+    background:
+      linear-gradient(
+        #0614252b,
+        transparent 10%,
+        transparent 88%,
+        #061425d6);
+    mask: none;
+  }
+
+  .jcp .world {
+    --marksize: clamp(12px, 3cqw, 15px);
+  }
+
+  .jcp .stop span {
+    padding: 0.48em 0.72em;
+    gap: 0.45em;
+  }
+
+  .jcp.atlas .ending,
+  .jcp.atlas[data-current]:not([data-current=home]) .ending {
+    height: var(--foot);
+    gap: 15px;
+    margin-top: -3px;
+  }
+
+  .jcp .socials {
+    gap: 0;
+    margin-left: -11px;
+  }
+
+  .jcp .socials .glyph {
+    width: 19px;
+  }
+
+  .jcp .horizon {
+    gap: 6px;
+  }
+
+  .jcp .motion {
+    min-width: 44px;
+    font-size: 12px;
+    gap: 7px;
+  }
+
+  .jcp .motion .glyph {
+    width: 23px;
+    height: 23px;
+  }
+
+  #charlie-atlas .jcp.atlas h2 {
+    font-size: clamp(35px, 8cqw, 51px);
+  }
+
+  #charlie-atlas .jcp .return {
+    margin-bottom: 0.7em;
+  }
+
+  .jcp .lead {
+    font-size: 1.05em;
+  }
+
+  .jcp .contacts a {
+    font-size: 15px;
+  }
+
+  .jcp.atlas .mast {
+    position: sticky;
+    z-index: 18;
+    top: 0;
+    background: #07162a;
+  }
+
+  .jcp .socials a::after {
+    bottom: 100%;
+  }
+
+  .jcp.atlas:not(.ready) .world {
+    align-self: stretch;
+  }
+
+  .jcp .spread {
+    scroll-margin-top: var(--head);
+  }
+
+  #charlie-atlas .jcp.atlas .art {
+    mask-image:
+      linear-gradient(
+        180deg,
+        transparent,
+        #000d 4.5%,
+        black 10%,
+        black 88%,
+        transparent);
+  }
+
+  #charlie-atlas .jcp.atlas .traveller {
+    width: 4.48%;
+    min-width: 22px;
+  }
+
+  #charlie-atlas .jcp.atlas[data-current=home]:not(.walking) .traveller {
+    width: 5.1%;
+    min-width: 26px;
+  }
+
+  .jcp.atlas .tracks .paths {
+    stroke-width: 5.5;
+    opacity: 0.64;
+  }
+
+  .jcp.atlas .tracks .trail,
+  .jcp.atlas .tracks .walked {
+    stroke-width: 5.5;
+  }
+
+  #charlie-atlas .atlas.ready[data-current]:not([data-current=home]) .world {
+    order: -1;
+  }
+
+  #charlie-atlas .atlas.ready[data-current]:not([data-current=home]) .spread {
+    padding-top: 8px;
+  }
+
+  #charlie-atlas .atlas.ready[data-current]:not([data-current=home]) .return {
+    float: right;
+    margin: -4px 0 0 0.7em;
+    min-height: 44px;
+  }
+
+  #charlie-atlas .atlas.ready .spread:not(.introduction) h2 {
+    font-size: clamp(29px, 7.7cqw, 42px);
+    padding-block: 0.12em;
+    margin-bottom: 0.42em;
+    text-wrap: balance;
+  }
+
+  #charlie-atlas .atlas.ready .spread > :nth-child(3) {
+    clear: both;
+  }
+
+  .jcp.atlas .work .case-study h3 {
+    font-size: 1.49em;
+  }
+
+  .jcp.atlas .work .case-study p {
+    font-size: 15.5px;
+  }
+
+  .jcp.atlas .stop:not(.camp)[aria-current],
+  .jcp.atlas .stop-party-invite {
+    translate: 0 calc(50% + 1px);
+  }
+
+  .jcp.atlas .stop-party-invite:not([aria-current]) span::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    margin-left: -4px;
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    background: #061625;
+    border-left: 1px solid #e9cf8599;
+    border-top: 1px solid #e9cf8599;
+  }
+
+  .jcp.atlas .stop-party-invite:not([aria-current]):is(:hover, :focus-visible) span::before {
+    background: #ffe19e;
+  }
+
+  .jcp.atlas .stop span {
+    font-size: clamp(11px, 1.95cqw, 15px);
+  }
+
+  #charlie-atlas .jcp.atlas .spread .return {
+    font-size: 14px;
+  }
+
+  #charlie-atlas .jcp.atlas .spread .return .glyph {
+    width: 16px;
+  }
+
+  #charlie-atlas .jcp.ready .spread {
+    scroll-margin-top: calc(var(--head) + clamp(340px, 103cqw, 585px) + 12px);
+  }
+
+  .jcp.atlas .stop-party-invite:not(.camp)::before {
+    bottom: calc(100% - 2.4cqw);
+  }
+}
+
+@container island (min-width: 550px) and (max-width: 880px) {
+  #charlie-atlas .jcp.atlas .world {
+    height: clamp(445px, 78cqw, 550px);
+  }
+
+  #charlie-atlas .jcp.atlas .terrain {
+    width: min(136cqw, 835px);
+  }
+
+  #charlie-atlas .jcp.ready .spread {
+    scroll-margin-top: calc(var(--head) + clamp(445px, 78cqw, 550px) + 12px);
+  }
+}
+
+@container island (max-width: 410px) {
+  #charlie-atlas .jcp {
+    --head: 62px;
+    --gutter: 5.55cqw;
+  }
+
+  .jcp .mast {
+    gap: 8px;
+  }
+
+  .jcp .resume {
+    padding-inline: 0.48em;
+  }
+
+  .jcp .identity .crest {
+    width: 33px;
+  }
+
+  .jcp .identity {
+    font-size: 22px;
+  }
+
+  #charlie-atlas .jcp .actions {
+    width: 100%;
+    gap: 5.9cqw;
+  }
+
+  #charlie-atlas .jcp .minor,
+  #charlie-atlas .jcp .major {
+    font-size: clamp(13px, 3.6cqw, 14px);
+  }
+
+  .jcp.atlas .award .prize {
+    width: 39px;
+  }
+
+  .jcp.atlas .award-title {
+    font-size: 3.48cqw;
+  }
+
+  .jcp .horizon i {
+    display: none;
+  }
+
+  .jcp .horizon {
+    gap: 0;
+  }
+
+  .jcp .stop span {
+    padding-inline: 0.57em;
+  }
+}
+
+@container island (max-width: 372px) {
+  #charlie-atlas .jcp {
+    --gutter: 5cqw;
+  }
+
+  #charlie-atlas .jcp .major {
+    padding: 0.86em 0.98em;
+  }
+
+  #charlie-atlas .jcp .actions {
+    gap: 4.9cqw;
+  }
+
+  #charlie-atlas .jcp .minor .glyph {
+    display: none;
+  }
+
+  .jcp .profession {
+    font-size: 10.5px;
+  }
+
+  .jcp .horizon {
+    display: none;
+  }
+
+  .jcp .socials {
+    margin-left: -12px;
+  }
+
+  .jcp.atlas .award-title {
+    font-size: 13px;
+    text-wrap: balance;
+  }
+
+  .jcp.atlas .award {
+    gap: 9px;
+  }
+
+  .jcp .world {
+    --marksize: 11.5px;
+  }
+
+  .jcp .stop i {
+    width: 0.36em;
+  }
+
+  .jcp .contacts a {
+    gap: 0.7em;
+    font-size: 14px;
+  }
+
+  .jcp .pitch {
+    letter-spacing: -0.02em;
+  }
+
+  .jcp.atlas .award .prize {
+    width: 38px;
+  }
+
+  #charlie-atlas .jcp.atlas .stop span {
+    padding-inline: 0.5em;
+  }
+
+  #charlie-atlas .atlas.ready .spread .return {
+    gap: 4px;
+  }
+
+  #charlie-atlas .atlas.ready .spread:not(.introduction) h2 {
+    font-size: 27.5px;
+  }
+}

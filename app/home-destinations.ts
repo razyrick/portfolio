@@ -1,242 +1,144 @@
-import type { ContactIconId } from "./contact-icons";
-
-import {
-  capabilities,
-  contact,
-  experience,
-  personalInterests,
-  personalWork,
-  selectedWork,
-  thesisNote,
-} from "@/lib/portfolio-content";
-
-/**
- * World-map destination model for the approved homepage composition
- * (docs/adr/2026-09-01-1211-portfolio-revamp). Fragments are the approved
- * stable set; every factual value is derived from the public corpus —
- * nothing here introduces a new claim.
- */
+import { CatmullRomCurve3 } from "three/src/extras/curves/CatmullRomCurve3.js";
+import { Vector3 } from "three/src/math/Vector3.js";
 
 export const RESUME_PATH = "/john-charlie-catedrilla-resume.pdf";
-export const RESUME_FILE_NAME = "John-Charlie-Catedrilla-Resume.pdf";
 
-/** World-coordinate anchor every route bends through: the Home clearing. */
-export const HOME_ANCHOR = { x: 768, y: 520 } as const;
+// Labels, feet and landing rings share coordinates in the 1536 × 1024 artwork.
+export const places = {
+  home: ["Home", 768, 510],
+  "selected-work": ["Work", 773, 253],
+  experience: ["Experience", 1054, 353],
+  loadout: ["Skills", 502, 743],
+  about: ["About", 492, 339],
+  "optional-quests": ["Side quests", 1042, 732],
+  "party-invite": ["Contact", 1009, 875],
+} as const;
 
-export interface JournalItem {
-  title: string;
-  copy: string;
-  /** When present the title renders as a link to a real destination. */
-  href?: string;
-  external?: boolean;
-  /** Suggests a download filename (first-party résumé asset). */
-  download?: string;
-  /** Contact icon shown beside the label/value in Party Invite. */
-  icon?: ContactIconId;
+export type DestinationKey = keyof typeof places;
+
+export function isDestination(id: string): id is DestinationKey {
+  return Object.hasOwn(places, id);
 }
 
-export interface Destination {
-  /** Marker and destination-rail accessible name. */
-  label: string;
-  /** Optional compact label used only in the mobile destination rail. */
-  railLabel?: string;
-  /** Approved stable URL fragment. */
-  fragment: string;
-  /** Token anchor in the 1536×1024 map world. */
-  x: number;
-  y: number;
-  /** Marker label position, as percentages of the map world. */
-  markerX: string;
-  markerY: string;
-  /** Home's pointer decoration flips above the label. */
-  homeMarker?: boolean;
-  kicker: string;
-  title: string;
-  summary: string;
-  items: readonly JournalItem[];
-  action?: {
-    label: string;
-    href: string;
-    /** Destination selected by this action in the enhanced desktop journal. */
-    key?: DestinationKey;
-  };
+const junctions = {
+  ...places,
+  north: ["", 741, 408],
+  ford: ["", 880, 565],
+  bridge: ["", 900, 692],
+} as const;
+
+type Junction = keyof typeof junctions;
+type Control = [x: number, y: number, height?: number];
+
+const paths: [Junction, Junction, ...Control[]][] = [
+  ["home", "north", [727, 471], [716, 446]],
+  ["north", "selected-work", [745, 367], [775, 314]],
+  ["north", "about", [703, 397], [657, 395, 7], [610, 394], [565, 370], [536, 351]],
+  ["home", "experience", [810, 473], [835, 416], [877, 381, 9], [916, 353], [981, 365]],
+  ["home", "ford", [820, 528], [846, 554]],
+  ["ford", "bridge", [914, 593], [932, 629]],
+  ["bridge", "loadout", [858, 723], [826, 746], [790, 746], [748, 712], [705, 709], [637, 732], [586, 752]],
+  ["bridge", "optional-quests", [944, 682], [981, 707]],
+  ["bridge", "party-invite", [918, 734], [970, 767], [985, 796]],
+];
+
+function sitePoint(id: Junction) {
+  const [, x, y] = junctions[id];
+  return new Vector3(x, y);
 }
 
-export const DESTINATION_ORDER = [
-  "home",
-  "about",
-  "projects",
-  "experience",
-  "loadout",
-  "optional",
-  "contact",
-] as const;
+type Edge = { a: Junction; b: Junction; points: Vector3[]; length: number };
+type Leg = { edge: Edge; from: number; to: number };
+export type Position =
+  | { id: DestinationKey; point: Vector3 }
+  | { edge: Edge; i: number; point: Vector3 };
 
-export type DestinationKey = (typeof DESTINATION_ORDER)[number];
+export function dots(points: readonly Vector3[]) {
+  return points.map(({ x, y }, i) => `${i ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)}`).join("");
+}
 
-export const destinations: Record<DestinationKey, Destination> = {
-  home: {
-    label: "Home",
-    fragment: "home",
-    x: HOME_ANCHOR.x,
-    y: HOME_ANCHOR.y,
-    markerX: "50%",
-    markerY: "58%",
-    homeMarker: true,
-    kicker: "Starting point",
-    title: "Home",
-    summary:
-      "John Charlie Catedrilla builds machine-learning systems and full-stack products. Choose a destination to explore the work.",
-    items: [
-      {
-        title: "Main quest",
-        copy: "Representative machine-learning and product-engineering work",
-      },
-      {
-        title: "Current campaigns",
-        copy: experience.entries.map((entry) => entry.company).join(" and "),
-      },
-    ],
-    action: {
-      label: "View selected work",
-      href: "#selected-work",
-      key: "projects",
-    },
-  },
-  about: {
-    label: "About",
-    fragment: "about",
-    x: 495,
-    y: 312,
-    markerX: "32.2%",
-    markerY: "30.5%",
-    kicker: "Character notes",
-    title: "About",
-    summary: personalInterests.introduction,
-    items: personalInterests.interests.map((interest) => ({
-      title: interest.title,
-      copy: interest.body,
-    })),
-  },
-  projects: {
-    label: "Selected work",
-    railLabel: "Work",
-    fragment: "selected-work",
-    x: 780,
-    y: 208,
-    markerX: "50.8%",
-    markerY: "20.3%",
-    kicker: "Main quest",
-    title: "Selected Work",
-    summary: selectedWork.blurb,
-    items: [
-      ...selectedWork.summaries.map((entry) => ({
-        title: entry.title,
-        copy: entry.label,
-      })),
-      {
-        title: thesisNote.title,
-        copy: thesisNote.label,
-        href: `/work/${thesisNote.slug}`,
-      },
-    ],
-  },
-  experience: {
-    label: "Experience",
-    fragment: "experience",
-    x: 1080,
-    y: 314,
-    markerX: "70.3%",
-    markerY: "30.7%",
-    kicker: "Campaign history",
-    title: "Experience",
-    summary:
-      "Current engineering work spanning machine learning, application development, and production product delivery.",
-    items: experience.entries.map((entry) => ({
-      title: entry.company,
-      copy: `${entry.role} · ${entry.period}`,
-    })),
-  },
-  loadout: {
-    label: "Loadout",
-    fragment: "loadout",
-    x: 486,
-    y: 710,
-    markerX: "31.6%",
-    markerY: "69.3%",
-    kicker: "Equipment",
-    title: "Loadout",
-    summary:
-      "A practical technical toolkit selected around the problem rather than the fashion of the week.",
-    items: capabilities.groups.map((group) => ({
-      title: group.title,
-      copy: group.technologies.join(", "),
-    })),
-  },
-  optional: {
-    label: "Optional quests",
-    railLabel: "Quests",
-    fragment: "optional-quests",
-    x: 1052,
-    y: 706,
-    markerX: "68.5%",
-    markerY: "68.9%",
-    kicker: "Optional quests",
-    title: "Side Quests",
-    summary:
-      "Public experiments and personal work that show curiosity beyond employer-owned systems.",
-    items: personalWork.items.map((item) => ({
-      title: item.title,
-      copy: item.description,
-      href: item.href,
-      external: item.external,
-    })),
-  },
-  contact: {
-    label: "Party invite",
-    railLabel: "Invite",
-    fragment: "party-invite",
-    x: 1180,
-    y: 858,
-    markerX: "76.8%",
-    markerY: "83.8%",
-    kicker: "Gathering hub",
-    title: "Party Invite",
-    summary:
-      "For engineering opportunities, serious product collaborations, or a direct technical conversation.",
-    items: [
-      ...contact.channels.map((channel) => ({
-        title: channel.label,
-        copy: channel.value,
-        href: channel.href,
-        external: channel.external,
-        icon: channel.id,
-      })),
-      {
-        title: "Resume",
-        copy: "Download the public resume (PDF)",
-        href: RESUME_PATH,
-        download: RESUME_FILE_NAME,
-        icon: "resume",
-      },
-    ],
-  },
-};
+export function makeTrails() {
+  const edges = paths.map(([a, b, ...controls]) => {
+    const spline = new CatmullRomCurve3([
+      sitePoint(a),
+      ...controls.map((point) => new Vector3(...point)),
+      sitePoint(b),
+    ]);
+    // One unit of travel spans at most two illustration pixels.
+    const length = Math.ceil(spline.getLength() / 2);
+    return { a, b, length, points: spline.getSpacedPoints(length) };
+  });
 
-/** Route geometry from the approved artifact, hub in the central clearing. */
-const routeOrigin = `M${HOME_ANCHOR.x} ${HOME_ANCHOR.y}`;
-export const ROUTE_PATHS = [
-  `${routeOrigin} C670 470 575 390 495 312`,
-  `${routeOrigin} C748 420 755 305 780 208`,
-  `${routeOrigin} C875 470 980 375 1080 314`,
-  `${routeOrigin} C670 570 570 642 486 710`,
-  `${routeOrigin} C875 554 960 620 1052 706`,
-  `${routeOrigin} C930 610 1075 730 1180 858`,
-] as const;
+  // The trails form a tree. Excluding the incoming edge leaves one route to the goal.
+  function legs(start: Junction, end: DestinationKey, previous?: Junction): Leg[] | undefined {
+    if (start === end) return [];
+    for (const edge of edges) {
+      if (start !== edge.a && start !== edge.b) continue;
+      const forward = start === edge.a;
+      const next = forward ? edge.b : edge.a;
+      if (next === previous) continue;
+      const tail = legs(next, end, start);
+      if (tail) {
+        const from = forward ? 0 : edge.length;
+        return [{ edge, from, to: edge.length - from }, ...tail];
+      }
+    }
+  }
 
-/** Factual record rows for the player profile card. */
-export const profileRecordRows = [
-  { label: "Current campaign", value: experience.entries[0]?.company ?? "" },
-  { label: "Additional campaign", value: experience.entries[1]?.company ?? "" },
-  { label: "Notable milestone", value: thesisNote.recognition ?? "" },
-] as const;
+  function route(at: Position, end: DestinationKey): Leg[] {
+    if ("id" in at) {
+      const path = legs(at.id, end);
+      if (path) return path;
+    } else {
+      // Keep the fractional sample index even when turning back mid-step.
+      const { edge, i } = at;
+      const backward = legs(edge.a, end, edge.b);
+      if (backward) return [{ edge, from: i, to: 0 }, ...backward];
+      const forward = legs(edge.b, end, edge.a);
+      if (forward) return [{ edge, from: i, to: edge.length }, ...forward];
+    }
+    throw new Error(`No trail to ${end}`);
+  }
+
+  function origin(id: DestinationKey) {
+    return { id, point: sitePoint(id) };
+  }
+
+  function trip(at: Position, end: DestinationKey) {
+    const routeLegs = route(at, end);
+    const length = routeLegs.reduce((sum, leg) => sum + Math.abs(leg.from - leg.to), 0);
+    const duration = Math.min(1600, Math.max(280, 290 + length * 3.25));
+
+    function position(t: number): Position {
+      if (t >= 1 || !length) return origin(end);
+      if (t <= 0) return at;
+      let remaining = length * t;
+      for (const { edge, from, to } of routeLegs) {
+        const span = Math.abs(to - from);
+        if (remaining > span) {
+          remaining -= span;
+          continue;
+        }
+        const i = from + Math.sign(to - from) * remaining;
+        const lower = Math.floor(i);
+        const next = edge.points[Math.min(lower + 1, edge.length)];
+        const point = edge.points[lower].clone().lerp(next, i - lower);
+        return { edge, i, point };
+      }
+      return origin(end);
+    }
+
+    const polyline: Vector3[] = [];
+    for (const { edge, from, to } of routeLegs) {
+      const step = from > to ? -3 : 3;
+      for (let i = from; (to - i) * step > 0; i += step) {
+        polyline.push(edge.points[Math.round(i)]);
+      }
+      polyline.push(edge.points[to]);
+    }
+    if (polyline.length) polyline[0] = at.point;
+    return { duration, position, length, path: dots(polyline) };
+  }
+
+  return { origin, trip, edges };
+}

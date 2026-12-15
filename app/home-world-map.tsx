@@ -1,406 +1,240 @@
 "use client";
 
-import {
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type MouseEvent,
-} from "react";
-import {
-  DESTINATION_ORDER,
-  HOME_ANCHOR,
-  ROUTE_PATHS,
-  destinations,
-  type DestinationKey,
-} from "./home-destinations";
-import { ContactIcon } from "./contact-icons";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { createJourney } from "./atlas/journey";
+import { isDestination, type DestinationKey } from "./home-destinations";
 
-import styles from "./home.module.css";
-
-const WORLD_WIDTH = 1536;
-const WORLD_HEIGHT = 1024;
-const DESKTOP_MEDIA_QUERY = "(min-width: 901px)";
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-
-/** Reads one of the approved stable fragments from a URL hash. */
-function keyFromHash(hash: string): DestinationKey | null {
-  let fragment: string;
+function destinationFromHash(): DestinationKey {
   try {
-    fragment = decodeURIComponent(hash.replace(/^#/, ""));
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (isDestination(id)) return id;
   } catch {
-    return null;
+    // A malformed escape in an incoming link has no matching chapter.
   }
-
-  return (
-    DESTINATION_ORDER.find(
-      (candidate) => destinations[candidate].fragment === fragment,
-    ) ?? null
-  );
+  return "home";
 }
 
-/**
- * Client enhancement for the approved world-map composition: destination
- * markers, the mobile destination rail, the travelling character token,
- * the mobile camera, and the Quest Journal. Without JavaScript the server
- * page keeps the complete reading path; this component only adds
- * synchronization between selection, fragment, token, and journal.
- */
-export function WorldMap() {
-  const [selectedKey, setSelectedKey] = useState<DestinationKey>("home");
+function scrollToMap() {
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
 
-  const tokenRef = useRef<SVGGElement | null>(null);
-  const motionPathRef = useRef<SVGPathElement | null>(null);
-  const worldRef = useRef<HTMLDivElement | null>(null);
-  const frameRef = useRef(0);
-  const positionRef = useRef<{ x: number; y: number }>({
-    x: HOME_ANCHOR.x,
-    y: HOME_ANCHOR.y,
-  });
-  const selectedRef = useRef<DestinationKey>("home");
+function enhanceAtlas(page: HTMLElement) {
+  const world = page.querySelector<HTMLElement>(".world")!;
+  const header = page.querySelector<HTMLElement>(".mast")!;
+  const main = page.querySelector<HTMLElement>("#main")!;
+  const sections = main.querySelectorAll<HTMLElement>("section[data-section]");
+  const links = page.querySelectorAll<HTMLAnchorElement>('a[href^="#"]');
+  const announcer = page.querySelector<HTMLElement>(".announcer")!;
+  const menu = page.querySelector<HTMLButtonElement>(".open-menu")!;
+  const panel = page.querySelector<HTMLElement>(".links")!;
+  const motion = page.querySelector<HTMLButtonElement>(".motion")!;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const events = new AbortController();
+  const { signal } = events;
+  const pathname = location.pathname;
+  let current = destinationFromHash();
+  let enabled = !reduced.matches;
+  let flip: Animation | undefined;
+  let journey: ReturnType<typeof createJourney> | undefined;
 
-  /** Instant arrival: reduced motion, first paint, or a no-op selection. */
-  const teleport = (key: DestinationKey) => {
-    const token = tokenRef.current;
-    if (!token) return;
-    window.cancelAnimationFrame(frameRef.current);
-    const dest = destinations[key];
-    positionRef.current = { x: dest.x, y: dest.y };
-    token.setAttribute("transform", `translate(${dest.x} ${dest.y})`);
-    token.removeAttribute("data-moving");
-    token.removeAttribute("data-arrived");
-  };
-
-  /**
-   * Glide to a destination along a curved route through the Home hub.
-   * A fresh selection cancels the in-flight travel and retargets from
-   * the token's live position, so no stale arrival can persist.
-   */
-  const moveToken = (key: DestinationKey) => {
-    const token = tokenRef.current;
-    const path = motionPathRef.current;
-    if (!token || !path) return;
-    window.cancelAnimationFrame(frameRef.current);
-
-    if (window.matchMedia(REDUCED_MOTION_QUERY).matches) {
-      teleport(key);
-      return;
-    }
-
-    const dest = destinations[key];
-    const from = positionRef.current;
-    if (from.x === dest.x && from.y === dest.y) {
-      token.removeAttribute("data-moving");
-      token.setAttribute("data-arrived", "true");
-      return;
-    }
-
-    path.setAttribute(
-      "d",
-      `M${from.x} ${from.y} Q${HOME_ANCHOR.x} ${HOME_ANCHOR.y} ${dest.x} ${dest.y}`,
-    );
-    const length = path.getTotalLength();
-    if (!Number.isFinite(length) || length === 0) {
-      teleport(key);
-      return;
-    }
-
-    const duration = Math.min(1250, Math.max(650, length * 1.55));
-    const started = performance.now();
-    token.setAttribute("data-moving", "true");
-    token.removeAttribute("data-arrived");
-
-    const step = (now: number) => {
-      const linear = Math.min(1, (now - started) / duration);
-      const eased = 1 - (1 - linear) ** 3;
-      const point = path.getPointAtLength(length * eased);
-      positionRef.current = { x: point.x, y: point.y };
-      token.setAttribute("transform", `translate(${point.x} ${point.y})`);
-      if (linear < 1) {
-        frameRef.current = window.requestAnimationFrame(step);
-        return;
-      }
-      positionRef.current = { x: dest.x, y: dest.y };
-      token.setAttribute("transform", `translate(${dest.x} ${dest.y})`);
-      token.removeAttribute("data-moving");
-      token.setAttribute("data-arrived", "true");
-    };
-    frameRef.current = window.requestAnimationFrame(step);
-  };
-
-  /** Mobile camera: center the destination inside the clamped viewport. */
-  const updateCamera = (key: DestinationKey) => {
-    const world = worldRef.current;
-    if (!world || !world.parentElement) return;
-    if (window.matchMedia(DESKTOP_MEDIA_QUERY).matches) {
-      world.style.removeProperty("--camera-x");
-      world.style.removeProperty("--camera-y");
-      return;
-    }
-    const viewportRect = world.parentElement.getBoundingClientRect();
-    const worldWidth = world.getBoundingClientRect().width;
-    const worldHeight = (worldWidth * WORLD_HEIGHT) / WORLD_WIDTH;
-    const dest = destinations[key];
-    const desiredX =
-      viewportRect.width / 2 - (dest.x / WORLD_WIDTH) * worldWidth;
-    const desiredY =
-      viewportRect.height / 2 - (dest.y / WORLD_HEIGHT) * worldHeight;
-    const x = Math.min(0, Math.max(viewportRect.width - worldWidth, desiredX));
-    const y = Math.min(
-      0,
-      Math.max(viewportRect.height - worldHeight, desiredY),
-    );
-    world.style.setProperty("--camera-x", `${x}px`);
-    world.style.setProperty("--camera-y", `${y}px`);
-  };
-
-  const selectDestination = (
-    key: DestinationKey,
-    options: { push?: boolean } = {},
-  ) => {
-    setSelectedKey(key);
-    selectedRef.current = key;
-    moveToken(key);
-    updateCamera(key);
-    if (options.push) {
-      const fragment = `#${destinations[key].fragment}`;
-      if (window.location.hash !== fragment) {
-        window.history.pushState({ destination: key }, "", fragment);
+  function showChapter(id: DestinationKey) {
+    page.dataset.current = id;
+    for (const section of sections) section.hidden = section.dataset.section !== id;
+    for (const link of links) {
+      if (link.hash === `#${id}` && link.closest("nav")) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
       }
     }
-  };
+  }
 
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.add("world-map-ready");
-    return () => root.classList.remove("world-map-ready");
-  }, []);
+  function showMenu(open: boolean) {
+    panel.hidden = !open;
+    menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
 
-  useEffect(() => {
-    const initialKey = keyFromHash(window.location.hash) ?? "home";
-    if (initialKey !== selectedRef.current) {
-      // Direct-fragment load: synchronize without transit.
-      setSelectedKey(initialKey);
-      selectedRef.current = initialKey;
-      teleport(initialKey);
+  function stopFlip() {
+    if (flip) {
+      flip.onfinish = null;
+      flip.cancel();
     }
-    updateCamera(selectedRef.current);
+    flip = undefined;
+    page.classList.remove("switching");
+  }
 
-    const syncFromLocation = () => {
-      const key = keyFromHash(window.location.hash) ?? "home";
-      if (key === selectedRef.current) return;
-      selectDestination(key);
-    };
-    const handleResize = () => updateCamera(selectedRef.current);
+  function setMotion(on: boolean) {
+    enabled = on;
+    page.classList.toggle("paused", !on);
+    const label = on ? "Pause motion" : "Play motion";
+    motion.setAttribute("aria-label", label);
+    motion.querySelector("span")!.textContent = label;
+    if (!on) stopFlip();
+    journey?.setMotion(on);
+  }
 
-    window.addEventListener("hashchange", syncFromLocation);
-    window.addEventListener("popstate", syncFromLocation);
-    window.addEventListener("resize", handleResize);
-    return () => {
-      window.removeEventListener("hashchange", syncFromLocation);
-      window.removeEventListener("popstate", syncFromLocation);
-      window.removeEventListener("resize", handleResize);
-      window.cancelAnimationFrame(frameRef.current);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- listeners close over refs only
-  }, []);
-
-  const destination = destinations[selectedKey];
-
-  const handleDestinationClick = (
-    event: MouseEvent<HTMLAnchorElement>,
-    key: DestinationKey,
-  ) => {
-    // Modified or middle clicks keep default browser behavior.
-    if (
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      event.button !== 0
-    ) {
+  function select(id: DestinationKey, moveIsland = true) {
+    showMenu(false);
+    if (current === id) {
+      if (!moveIsland) stopFlip();
+      scrollToMap();
       return;
     }
-    event.preventDefault();
-    selectDestination(key, { push: true });
-  };
 
-  /**
-   * A meaningful journal action can select a different map destination on
-   * desktop; mobile and no-JS retain its ordinary anchor navigation.
-   */
-  const handleJournalActionClick = (
-    event: MouseEvent<HTMLAnchorElement>,
-  ) => {
-    const actionKey = destination?.action?.key;
-    if (!actionKey || !window.matchMedia(DESKTOP_MEDIA_QUERY).matches) return;
+    // On phones the island changes rows when entering or leaving Home.
+    const reorder = moveIsland && enabled && !document.hidden && page.clientWidth <= 880 &&
+      (current === "home" || id === "home");
+    const before = reorder ? world.getBoundingClientRect() : null;
+    stopFlip();
+    current = id;
+    showChapter(id);
+    scrollToMap();
+    const heading = main.querySelector<HTMLElement>("section:not([hidden]) :is(h1,h2)");
+    announcer.textContent = heading?.innerText.replace(/\s+/g, " ") ?? "";
+    journey?.go(id, enabled);
+
+    if (before && before.bottom > 0 && before.top < window.innerHeight && typeof world.animate === "function") {
+      const delta = before.top - world.getBoundingClientRect().top;
+      if (Math.abs(delta) <= 3) return;
+      flip = world.animate(
+        [{ transform: `translateY(${delta}px)` }, { transform: "none" }],
+        { duration: 290, easing: "cubic-bezier(.2,.72,.2,1)" },
+      );
+      page.classList.add("switching");
+      flip.onfinish = stopFlip;
+    }
+  }
+
+  menu.addEventListener("click", () => showMenu(panel.hidden), { signal });
+  page.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !panel.hidden) {
+      showMenu(false);
+      menu.focus({ preventScroll: true });
+    }
+  }, { signal });
+  function dismissOutside(event: Event) {
+    if (!panel.hidden && event.target instanceof Node &&
+        !panel.contains(event.target) && !menu.contains(event.target)) showMenu(false);
+  }
+  document.addEventListener("click", dismissOutside, { signal });
+  document.addEventListener("focusin", dismissOutside, { signal });
+
+  const skip = page.querySelector<HTMLAnchorElement>(".skip-link")!;
+  skip.addEventListener("click", (event) => {
+    if (modified(event)) return;
     event.preventDefault();
-    selectDestination(actionKey, { push: true });
+    main.focus();
+  }, { signal });
+
+  let preview: DestinationKey | null = null;
+  for (const link of links) {
+    const id = link.hash.slice(1);
+    if (!isDestination(id)) continue;
+    link.addEventListener("click", (event) => {
+      if (modified(event)) return;
+      if (location.hash !== link.hash) {
+        try {
+          history.pushState(null, "", link.hash);
+        } catch {
+          // Leave the native link active if the browser limits history writes.
+          return;
+        }
+      }
+      event.preventDefault();
+      const keyboard = event.detail === 0;
+      // Measure the final keyboard target without an intermediate map transform.
+      select(id, !keyboard);
+      if (keyboard && link.closest(".links,.spread,.stops")) {
+        const target = link.closest(".stops")
+          ? link
+          : main.querySelector<HTMLAnchorElement>("section:not([hidden]) a") ?? main;
+        target.focus({ preventScroll: true });
+        const bounds = target.getBoundingClientRect();
+        const clipped = bounds.top < header.getBoundingClientRect().bottom + 6 ||
+          bounds.bottom > window.innerHeight - 6;
+        if (clipped) {
+          target.scrollIntoView({ block: "center", behavior: "instant" });
+        }
+      }
+    }, { signal });
+
+    if (!link.closest(".stops,.direct,.actions")) continue;
+    const show = () => {
+      preview = id;
+      journey?.preview(id);
+    };
+    const clear = () => {
+      if (preview !== id) return;
+      preview = null;
+      journey?.preview(null);
+    };
+    link.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") show();
+    }, { signal });
+    link.addEventListener("pointerleave", clear, { signal });
+    link.addEventListener("focus", show, { signal });
+    link.addEventListener("blur", clear, { signal });
+  }
+
+  function syncLocation() {
+    if (location.pathname === pathname) select(destinationFromHash());
+  }
+  window.addEventListener("popstate", syncLocation, { signal });
+  window.addEventListener("hashchange", syncLocation, { signal });
+  motion.addEventListener("click", () => setMotion(!enabled), { signal });
+  reduced.addEventListener("change", () => setMotion(!reduced.matches), { signal });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopFlip();
+  }, { signal });
+
+  page.classList.add("ready");
+  showChapter(current);
+  setMotion(enabled);
+  // Undo native fragment scrolling after the full reading path collapses.
+  if (location.hash) scrollToMap();
+  const frame = location.hash && typeof requestAnimationFrame === "function"
+    ? requestAnimationFrame(scrollToMap) : undefined;
+  try {
+    journey = createJourney(page, current, enabled);
+  } catch {
+    // Keep the static island and chapter navigation usable without graphics.
+    motion.hidden = true;
+    setMotion(false);
+  }
+
+  return () => {
+    events.abort();
+    if (frame !== undefined) cancelAnimationFrame(frame);
+    stopFlip();
+    journey?.dispose();
+    showMenu(false);
+    motion.hidden = false;
+    motion.setAttribute("aria-label", "Pause motion");
+    motion.querySelector("span")!.textContent = "Pause motion";
+    announcer.textContent = "";
+    page.classList.remove("ready", "paused");
+    delete page.dataset.current;
+    for (const section of sections) section.hidden = false;
+    for (const link of links) link.removeAttribute("aria-current");
   };
+}
+
+function modified(event: MouseEvent) {
+  return event.defaultPrevented || event.button !== 0 || event.metaKey ||
+    event.ctrlKey || event.shiftKey || event.altKey;
+}
+
+export function WorldMap({ children }: { children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const page = root.current?.querySelector<HTMLElement>(".jcp.atlas");
+    if (page) return enhanceAtlas(page);
+  }, []);
 
   return (
-    <>
-      <section
-        className={styles.mapColumn}
-        id="home"
-        aria-label="Interactive portfolio map"
-      >
-        <div className={styles.mapViewport}>
-          <div className={styles.mapWorld} ref={worldRef}>
-            {/* The approved static map bypasses the unavailable Cloudflare Images binding. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              className={styles.mapImage}
-              src="/images/portfolio-world-map.webp"
-              alt=""
-              width={WORLD_WIDTH}
-              height={WORLD_HEIGHT}
-            />
-            <svg
-              className={styles.routes}
-              viewBox={`0 0 ${WORLD_WIDTH} ${WORLD_HEIGHT}`}
-              aria-hidden="true"
-            >
-              {ROUTE_PATHS.map((d) => (
-                <path key={d} className={styles.route} d={d} />
-              ))}
-              <path
-                ref={motionPathRef}
-                d={`M${HOME_ANCHOR.x} ${HOME_ANCHOR.y} L${HOME_ANCHOR.x} ${HOME_ANCHOR.y}`}
-                fill="none"
-                stroke="none"
-              />
-              <g
-                ref={tokenRef}
-                className={styles.playerToken}
-                transform={`translate(${HOME_ANCHOR.x} ${HOME_ANCHOR.y})`}
-              >
-                <ellipse
-                  className={styles.playerRing}
-                  cx={0}
-                  cy={2}
-                  rx={38}
-                  ry={18}
-                />
-                <image
-                  className={styles.playerImage}
-                  href="/images/player-avatar.png"
-                  x={-35}
-                  y={-102}
-                  width={70}
-                  height={105}
-                  preserveAspectRatio="xMidYMax meet"
-                />
-              </g>
-            </svg>
-            <div className={styles.mapShade} aria-hidden="true" />
-            <div
-              className={styles.locations}
-              role="group"
-              aria-label="Map destinations"
-            >
-              {DESTINATION_ORDER.map((key) => {
-                const dest = destinations[key];
-                return (
-                  <a
-                    key={key}
-                    href={`#${dest.fragment}`}
-                    className={`${styles.location} ${dest.homeMarker ? styles.homeLocation : ""}`}
-                    style={
-                      {
-                        "--x": dest.markerX,
-                        "--y": dest.markerY,
-                      } as CSSProperties
-                    }
-                    aria-current={selectedKey === key ? "true" : undefined}
-                    onClick={(event) => handleDestinationClick(event, key)}
-                  >
-                    {dest.label}
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-          <p className={styles.mapCaption}>
-            Choose a destination. The map moves as a progressive enhancement;
-            every portfolio section remains directly accessible.
-          </p>
-        </div>
-      </section>
-
-      <nav className={styles.destinationRail} aria-label="Portfolio destinations">
-        {DESTINATION_ORDER.map((key) => {
-          const dest = destinations[key];
-          return (
-            <a
-              key={key}
-              href={`#${dest.fragment}`}
-              className={styles.railLink}
-              aria-label={dest.label}
-              aria-current={selectedKey === key ? "true" : undefined}
-              onClick={(event) => handleDestinationClick(event, key)}
-            >
-              {dest.railLabel ?? dest.label}
-            </a>
-          );
-        })}
-      </nav>
-
-      <aside
-        className={styles.journal}
-        id="journal"
-        aria-labelledby="journal-title"
-      >
-        <div className={styles.journalHead}>
-          <span className={styles.microLabel}>Quest journal</span>
-          <span className={styles.journalState} aria-hidden="true" />
-        </div>
-        <div className={styles.journalBody} aria-live="polite">
-          <div key={selectedKey} className={styles.journalSwap}>
-            <span className={styles.microLabel}>{destination.kicker}</span>
-            <h2 className={styles.journalTitle} id="journal-title">
-              {destination.title}
-            </h2>
-            <p className={styles.journalSummary}>{destination.summary}</p>
-            <ul className={styles.journalList}>
-              {destination.items.map((item) => (
-                <li key={item.title}>
-                  <strong>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        {...(item.external
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                        {...(item.download
-                          ? { download: item.download }
-                          : {})}
-                      >
-                        {item.icon ? (
-                          <ContactIcon id={item.icon} className={styles.journalIcon} />
-                        ) : null}
-                        {item.title}
-                      </a>
-                    ) : (
-                      item.title
-                    )}
-                  </strong>
-                  <span>{item.copy}</span>
-                </li>
-              ))}
-            </ul>
-            {destination.action ? (
-              <a
-                className={styles.journalAction}
-                href={destination.action.href}
-                onClick={handleJournalActionClick}
-              >
-                {destination.action.label}
-              </a>
-            ) : null}
-          </div>
-        </div>
-      </aside>
-    </>
+    <div id="charlie-atlas" className="standalone" ref={root}>
+      {children}
+    </div>
   );
 }
