@@ -33,7 +33,7 @@ type Control = [x: number, y: number, height?: number];
 const paths: [Junction, Junction, ...Control[]][] = [
   ["home", "north", [727, 471], [716, 446]],
   ["north", "selected-work", [745, 367], [775, 314]],
-  ["north", "about", [703, 397], [657, 395, 7], [610, 394], [565, 370], [536, 351]],
+  ["north", "about", [699, 431], [679, 458], [634, 466], [598, 441], [571, 388], [536, 351]],
   ["home", "experience", [810, 473], [835, 416], [877, 381, 9], [916, 353], [981, 365]],
   ["home", "ford", [820, 528], [846, 554]],
   ["ford", "bridge", [914, 593], [932, 629]],

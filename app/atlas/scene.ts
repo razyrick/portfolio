@@ -202,7 +202,6 @@ export async function createScene(world: HTMLElement, signal: AbortSignal) {
   signal.addEventListener("abort", dispose, { once: true });
   try {
     maskFlags(back, image);
-    plankwalk(back, 614, 394, 695, 396, 23);
     plankwalk(back, 835, 416, 917, 353, 24);
     plankwalk(back, 977, 778, 1012, 884, 32);
   } catch (error) {
