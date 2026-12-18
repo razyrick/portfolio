@@ -171,8 +171,12 @@ export function Chapters() {
       </Chapter>
       <Chapter id="optional-quests" className="side">
         <h2>Side quests</h2>
-        <p className="lead">These are the projects where you can follow the work all the way down to the code.</p>
+        <p className="lead">A few things I’ve built outside of work.</p>
         <div className="entries">
+          <article>
+            <h3><a href="https://ulan-wrapped.jcharlie.dev/" {...newTab}>Ulan Wrapped <Icon name="out" /></a></h3>
+            <p>Explore Philippine rainfall from January 1 to December 17, 2026, and look for your birthday weather twin.</p>
+          </article>
           <article>
             <h3><a href={thesisNote.evidenceLinks[0].href} {...newTab}>Coconut maturity thesis <Icon name="out" /></a></h3>
             <p>Explore the code behind my computer vision project and see how I evaluated the models.</p>
